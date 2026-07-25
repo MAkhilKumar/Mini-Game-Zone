@@ -1,3 +1,6 @@
+
+
+Index · HTML
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -20,9 +23,9 @@
   --text-primary: #e8e8ff;
   --text-dim: #7777aa;
 }
-
+ 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
+ 
 body {
   font-family: 'Rajdhani', sans-serif;
   background: var(--dark-bg);
@@ -30,7 +33,7 @@ body {
   min-height: 100vh;
   overflow-x: hidden;
 }
-
+ 
 /* PARTICLES */
 #particles-canvas {
   position: fixed;
@@ -39,7 +42,7 @@ body {
   pointer-events: none;
   z-index: 0;
 }
-
+ 
 /* PAGES */
 .page {
   position: fixed;
@@ -59,12 +62,12 @@ body {
   opacity: 1;
   pointer-events: all;
 }
-
+ 
 /* ====== LOGIN PAGE ====== */
 #login-page {
   background: radial-gradient(ellipse at 50% 40%, #0f0f2a 0%, #06060f 70%);
 }
-
+ 
 .login-container {
   position: relative;
   text-align: center;
@@ -78,28 +81,28 @@ body {
   width: 90%;
   animation: loginPop 0.8s cubic-bezier(0.175,0.885,0.32,1.275) both;
 }
-
+ 
 @keyframes loginPop {
   from { transform: scale(0.8) translateY(40px); opacity: 0; }
   to { transform: scale(1) translateY(0); opacity: 1; }
 }
-
+ 
 .logo-wrap {
   margin-bottom: 32px;
 }
-
+ 
 .logo-icon {
   font-size: 64px;
   display: block;
   margin-bottom: 12px;
   animation: floatIcon 3s ease-in-out infinite;
 }
-
+ 
 @keyframes floatIcon {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-10px); }
 }
-
+ 
 .logo-title {
   font-family: 'Orbitron', monospace;
   font-size: clamp(22px, 5vw, 34px);
@@ -111,7 +114,7 @@ body {
   letter-spacing: 2px;
   text-shadow: none;
 }
-
+ 
 .logo-sub {
   font-size: 14px;
   color: var(--text-dim);
@@ -119,12 +122,12 @@ body {
   text-transform: uppercase;
   margin-top: 6px;
 }
-
+ 
 .input-wrap {
   position: relative;
   margin-bottom: 28px;
 }
-
+ 
 .input-wrap input {
   width: 100%;
   padding: 16px 20px;
@@ -140,15 +143,15 @@ body {
   text-align: center;
   letter-spacing: 1px;
 }
-
+ 
 .input-wrap input::placeholder { color: var(--text-dim); }
-
+ 
 .input-wrap input:focus {
   border-color: var(--neon-cyan);
   box-shadow: 0 0 20px rgba(0,255,247,0.2), inset 0 0 20px rgba(0,255,247,0.05);
   background: rgba(0,255,247,0.08);
 }
-
+ 
 .btn-start {
   width: 100%;
   padding: 18px;
@@ -166,7 +169,7 @@ body {
   overflow: hidden;
   text-transform: uppercase;
 }
-
+ 
 .btn-start::before {
   content: '';
   position: absolute;
@@ -176,16 +179,16 @@ body {
   transform: skewX(-20deg);
   transition: left 0.5s ease;
 }
-
+ 
 .btn-start:hover::before { left: 120%; }
-
+ 
 .btn-start:hover {
   transform: translateY(-3px);
   box-shadow: 0 8px 30px rgba(0,255,247,0.4), 0 0 60px rgba(191,0,255,0.2);
 }
-
+ 
 .btn-start:active { transform: translateY(0); }
-
+ 
 /* ====== DASHBOARD ====== */
 #dashboard-page {
   align-items: stretch;
@@ -194,14 +197,14 @@ body {
   padding-bottom: 60px;
   background: linear-gradient(135deg, #3a1c71, #d76d77, #ffaf7b);
 }
-
+ 
 .dashboard-inner {
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 24px;
 }
-
+ 
 /* HEADER */
 .dash-header {
   display: flex;
@@ -212,7 +215,7 @@ body {
   flex-wrap: wrap;
   gap: 16px;
 }
-
+ 
 .dash-logo {
   font-family: 'Orbitron', monospace;
   font-size: clamp(16px, 3vw, 22px);
@@ -222,19 +225,42 @@ body {
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
-
+ 
 .dash-welcome {
   font-size: clamp(13px, 2.5vw, 16px);
   color: var(--neon-yellow);
   font-weight: 600;
   letter-spacing: 1px;
 }
-
+ 
 .dash-nav {
   display: flex;
   gap: 12px;
 }
-
+ 
+/* TWO-COLUMN DASHBOARD LAYOUT */
+.dashboard-columns {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  margin-top: 8px;
+}
+.dashboard-main {
+  flex: 1;
+  min-width: 0;
+}
+.dashboard-sidebar {
+  width: 320px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 24px;
+}
+@media (max-width: 900px) {
+  .dashboard-columns { flex-direction: column; }
+  .dashboard-sidebar { width: 100%; position: static; }
+}
+ 
+ 
 .nav-btn {
   padding: 8px 18px;
   background: transparent;
@@ -248,18 +274,18 @@ body {
   transition: all 0.3s ease;
   letter-spacing: 1px;
 }
-
+ 
 .nav-btn:hover {
   background: rgba(0,255,247,0.1);
   box-shadow: 0 0 15px rgba(0,255,247,0.3);
 }
-
+ 
 /* HERO */
 .dash-hero {
   text-align: center;
   padding: 48px 0 36px;
 }
-
+ 
 .dash-hero h1 {
   font-family: 'Orbitron', monospace;
   font-size: clamp(24px, 5vw, 42px);
@@ -270,13 +296,13 @@ body {
   background-clip: text;
   margin-bottom: 12px;
 }
-
+ 
 .dash-hero p {
   color: var(--text-dim);
   font-size: 16px;
   letter-spacing: 2px;
 }
-
+ 
 /* GAME CARDS */
 .games-grid {
   display: grid;
@@ -284,7 +310,7 @@ body {
   gap: 24px;
   margin-top: 8px;
 }
-
+ 
 .game-card {
   background: var(--dark-card);
   border: 1px solid rgba(255,255,255,0.07);
@@ -297,18 +323,18 @@ body {
   overflow: hidden;
   animation: cardReveal 0.6s ease both;
 }
-
+ 
 .game-card:nth-child(1) { animation-delay: 0.1s; --card-color: var(--neon-cyan); }
 .game-card:nth-child(2) { animation-delay: 0.2s; --card-color: var(--neon-pink); }
 .game-card:nth-child(3) { animation-delay: 0.3s; --card-color: var(--neon-green); }
 .game-card:nth-child(4) { animation-delay: 0.4s; --card-color: var(--neon-yellow); }
 .game-card:nth-child(5) { animation-delay: 0.5s; --card-color: var(--neon-purple); }
-
+ 
 @keyframes cardReveal {
   from { opacity: 0; transform: translateY(30px); }
   to { opacity: 1; transform: translateY(0); }
 }
-
+ 
 .game-card::before {
   content: '';
   position: absolute;
@@ -317,15 +343,15 @@ body {
   opacity: 0;
   transition: opacity 0.4s ease;
 }
-
+ 
 .game-card:hover::before { opacity: 0.06; }
-
+ 
 .game-card:hover {
   transform: translateY(-8px) scale(1.02);
   border-color: var(--card-color);
   box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 30px color-mix(in srgb, var(--card-color) 30%, transparent);
 }
-
+ 
 .card-icon {
   font-size: 56px;
   margin-bottom: 16px;
@@ -333,9 +359,9 @@ body {
   filter: drop-shadow(0 0 12px var(--card-color));
   transition: transform 0.3s ease;
 }
-
+ 
 .game-card:hover .card-icon { transform: scale(1.1) rotate(-5deg); }
-
+ 
 .card-title {
   font-family: 'Orbitron', monospace;
   font-size: 16px;
@@ -344,14 +370,14 @@ body {
   margin-bottom: 10px;
   letter-spacing: 1px;
 }
-
+ 
 .card-desc {
   font-size: 13px;
   color: var(--text-dim);
   line-height: 1.6;
   margin-bottom: 24px;
 }
-
+ 
 .btn-play {
   padding: 10px 28px;
   background: transparent;
@@ -366,13 +392,13 @@ body {
   transition: all 0.3s ease;
   text-transform: uppercase;
 }
-
+ 
 .btn-play:hover {
   background: var(--card-color);
   color: #000;
   box-shadow: 0 0 20px color-mix(in srgb, var(--card-color) 50%, transparent);
 }
-
+ 
 /* ====== LEADERBOARD SECTION ====== */
 .leaderboard-section {
   margin-top: 48px;
@@ -381,7 +407,7 @@ body {
   border-radius: 20px;
   padding: 32px;
 }
-
+ 
 .section-title {
   font-family: 'Orbitron', monospace;
   font-size: 18px;
@@ -392,12 +418,12 @@ body {
   align-items: center;
   gap: 10px;
 }
-
+ 
 .leaderboard-table {
   width: 100%;
   border-collapse: collapse;
 }
-
+ 
 .leaderboard-table th {
   text-align: left;
   padding: 10px 16px;
@@ -407,18 +433,18 @@ body {
   text-transform: uppercase;
   border-bottom: 1px solid rgba(255,255,255,0.07);
 }
-
+ 
 .leaderboard-table td {
   padding: 12px 16px;
   font-size: 15px;
   font-weight: 500;
   border-bottom: 1px solid rgba(255,255,255,0.04);
 }
-
+ 
 .rank-1 td:first-child { color: var(--neon-yellow); }
 .rank-2 td:first-child { color: #c0c0c0; }
 .rank-3 td:first-child { color: #cd7f32; }
-
+ 
 /* LEADERBOARD TABS */
 .lb-tabs {
   display: flex;
@@ -426,7 +452,7 @@ body {
   margin-bottom: 20px;
   flex-wrap: wrap;
 }
-
+ 
 .lb-tab {
   padding: 7px 14px;
   background: transparent;
@@ -440,30 +466,30 @@ body {
   transition: all 0.25s ease;
   letter-spacing: 0.5px;
 }
-
+ 
 .lb-tab:hover { border-color: rgba(255,255,255,0.25); color: var(--text-primary); }
 .lb-tab.active { background: rgba(255,230,0,0.1); border-color: var(--neon-yellow); color: var(--neon-yellow); }
-
+ 
 /* ====== GAME SCREENS ====== */
 #game-screen {
   overflow-y: auto;
   padding: 24px;
   background: linear-gradient(135deg, #3a1c71, #d76d77, #ffaf7b);
 }
-
+ 
 .game-wrapper {
   max-width: 700px;
   width: 100%;
   margin: 0 auto;
 }
-
+ 
 .game-header {
   display: flex;
   align-items: center;
   gap: 16px;
   margin-bottom: 32px;
 }
-
+ 
 .btn-back {
   padding: 8px 16px;
   background: transparent;
@@ -476,25 +502,25 @@ body {
   transition: all 0.3s;
 }
 .btn-back:hover { border-color: var(--neon-cyan); color: var(--neon-cyan); }
-
+ 
 .game-title-bar {
   font-family: 'Orbitron', monospace;
   font-size: clamp(16px, 3vw, 22px);
   font-weight: 700;
   color: #fff;
 }
-
+ 
 /* ====== TIC TAC TOE ====== */
 #ttt-game { display: none; }
 #ttt-game.show { display: block; }
-
+ 
 .ttt-score {
   display: flex;
   gap: 16px;
   margin-bottom: 24px;
   justify-content: center;
 }
-
+ 
 .score-box {
   flex: 1;
   max-width: 140px;
@@ -504,7 +530,7 @@ body {
   padding: 16px;
   text-align: center;
 }
-
+ 
 .score-label {
   font-size: 12px;
   color: var(--text-dim);
@@ -512,17 +538,17 @@ body {
   text-transform: uppercase;
   margin-bottom: 6px;
 }
-
+ 
 .score-value {
   font-family: 'Orbitron', monospace;
   font-size: 28px;
   font-weight: 700;
   color: var(--neon-cyan);
 }
-
+ 
 .score-value.pink { color: var(--neon-pink); }
 .score-value.dim { color: var(--text-dim); }
-
+ 
 .ttt-status {
   text-align: center;
   font-size: 18px;
@@ -532,7 +558,7 @@ body {
   min-height: 28px;
   letter-spacing: 1px;
 }
-
+ 
 .ttt-board {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -540,7 +566,7 @@ body {
   max-width: 320px;
   margin: 0 auto 24px;
 }
-
+ 
 .ttt-cell {
   aspect-ratio: 1;
   background: var(--dark-card2);
@@ -556,24 +582,24 @@ body {
   transition: all 0.2s ease;
   user-select: none;
 }
-
+ 
 .ttt-cell:hover:not(.filled) {
   background: rgba(0,255,247,0.08);
   border-color: rgba(0,255,247,0.3);
 }
-
+ 
 .ttt-cell.x { color: var(--neon-cyan); text-shadow: 0 0 20px var(--neon-cyan); }
 .ttt-cell.o { color: var(--neon-pink); text-shadow: 0 0 20px var(--neon-pink); }
 .ttt-cell.win { background: rgba(255,230,0,0.1); border-color: var(--neon-yellow); animation: winPulse 0.6s ease; }
-
+ 
 @keyframes winPulse {
   0% { transform: scale(1); }
   50% { transform: scale(1.15); }
   100% { transform: scale(1); }
 }
-
+ 
 .ttt-cell.filled { cursor: not-allowed; }
-
+ 
 .btn-restart {
   display: block;
   margin: 0 auto;
@@ -589,17 +615,17 @@ body {
   cursor: pointer;
   transition: all 0.3s;
 }
-
+ 
 .btn-restart:hover {
   background: var(--neon-cyan);
   color: #000;
   box-shadow: 0 0 20px rgba(0,255,247,0.5);
 }
-
+ 
 /* ====== QUIZ GAME ====== */
 #quiz-game { display: none; }
 #quiz-game.show { display: block; }
-
+ 
 .quiz-meta {
   display: flex;
   justify-content: space-between;
@@ -608,7 +634,7 @@ body {
   flex-wrap: wrap;
   gap: 12px;
 }
-
+ 
 .quiz-progress-wrap {
   flex: 1;
   height: 6px;
@@ -617,28 +643,28 @@ body {
   overflow: hidden;
   margin: 0 16px;
 }
-
+ 
 .quiz-progress-bar {
   height: 100%;
   background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink));
   border-radius: 3px;
   transition: width 0.5s ease;
 }
-
+ 
 .quiz-q-num {
   font-family: 'Share Tech Mono', monospace;
   font-size: 13px;
   color: var(--text-dim);
   white-space: nowrap;
 }
-
+ 
 .quiz-score-display {
   font-family: 'Orbitron', monospace;
   font-size: 14px;
   color: var(--neon-green);
   white-space: nowrap;
 }
-
+ 
 .quiz-question {
   background: var(--dark-card2);
   border: 1px solid rgba(255,255,255,0.08);
@@ -652,14 +678,14 @@ body {
   display: flex;
   align-items: center;
 }
-
+ 
 .quiz-options {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
   margin-bottom: 24px;
 }
-
+ 
 .quiz-opt {
   padding: 16px;
   background: var(--dark-card2);
@@ -673,17 +699,17 @@ body {
   transition: all 0.3s ease;
   text-align: left;
 }
-
+ 
 .quiz-opt:hover:not(:disabled) {
   background: rgba(0,255,247,0.08);
   border-color: var(--neon-cyan);
   color: var(--neon-cyan);
 }
-
+ 
 .quiz-opt.correct { background: rgba(0,255,136,0.15); border-color: var(--neon-green); color: var(--neon-green); }
 .quiz-opt.wrong { background: rgba(255,0,100,0.15); border-color: var(--neon-pink); color: var(--neon-pink); }
 .quiz-opt:disabled { cursor: not-allowed; opacity: 0.8; }
-
+ 
 .btn-next {
   display: none;
   margin: 0 auto;
@@ -701,7 +727,7 @@ body {
 }
 .btn-next.show { display: block; }
 .btn-next:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,255,247,0.3); }
-
+ 
 /* QUIZ RESULT */
 .quiz-result {
   display: none;
@@ -709,7 +735,7 @@ body {
   padding: 40px 20px;
 }
 .quiz-result.show { display: block; }
-
+ 
 .result-score {
   font-family: 'Orbitron', monospace;
   font-size: 72px;
@@ -720,17 +746,17 @@ body {
   background-clip: text;
   margin: 20px 0;
 }
-
+ 
 .result-msg {
   font-size: 20px;
   color: var(--text-dim);
   margin-bottom: 32px;
 }
-
+ 
 /* ====== ROCK PAPER SCISSORS ====== */
 #rps-game { display: none; }
 #rps-game.show { display: block; }
-
+ 
 .rps-arena {
   display: flex;
   align-items: center;
@@ -739,13 +765,13 @@ body {
   flex-wrap: wrap;
   gap: 20px;
 }
-
+ 
 .rps-player {
   text-align: center;
   flex: 1;
   min-width: 120px;
 }
-
+ 
 .rps-label {
   font-size: 12px;
   color: var(--text-dim);
@@ -753,7 +779,7 @@ body {
   text-transform: uppercase;
   margin-bottom: 12px;
 }
-
+ 
 .rps-hand {
   width: 100px;
   height: 100px;
@@ -767,17 +793,17 @@ body {
   margin: 0 auto;
   transition: all 0.3s ease;
 }
-
+ 
 .rps-hand.cyan { border-color: var(--neon-cyan); box-shadow: 0 0 25px rgba(0,255,247,0.3); }
 .rps-hand.pink { border-color: var(--neon-pink); box-shadow: 0 0 25px rgba(255,0,170,0.3); }
-
+ 
 .rps-vs {
   font-family: 'Orbitron', monospace;
   font-size: 24px;
   font-weight: 900;
   color: var(--neon-yellow);
 }
-
+ 
 .rps-result-text {
   text-align: center;
   font-family: 'Orbitron', monospace;
@@ -786,11 +812,11 @@ body {
   min-height: 36px;
   margin-bottom: 24px;
 }
-
+ 
 .rps-result-text.win { color: var(--neon-green); }
 .rps-result-text.lose { color: var(--neon-pink); }
 .rps-result-text.draw { color: var(--neon-yellow); }
-
+ 
 .rps-choices {
   display: flex;
   justify-content: center;
@@ -798,7 +824,7 @@ body {
   margin-bottom: 28px;
   flex-wrap: wrap;
 }
-
+ 
 .rps-choice-btn {
   width: 80px;
   height: 80px;
@@ -812,24 +838,24 @@ body {
   align-items: center;
   justify-content: center;
 }
-
+ 
 .rps-choice-btn:hover {
   transform: translateY(-6px) scale(1.1);
   border-color: var(--neon-cyan);
   box-shadow: 0 10px 30px rgba(0,255,247,0.25);
 }
-
+ 
 .rps-score-row {
   display: flex;
   justify-content: center;
   gap: 24px;
   margin-bottom: 24px;
 }
-
+ 
 .rps-score-item {
   text-align: center;
 }
-
+ 
 .rps-score-item .label {
   font-size: 11px;
   color: var(--text-dim);
@@ -837,17 +863,17 @@ body {
   text-transform: uppercase;
   margin-bottom: 4px;
 }
-
+ 
 .rps-score-item .val {
   font-family: 'Orbitron', monospace;
   font-size: 28px;
   font-weight: 700;
 }
-
+ 
 .val.cyan { color: var(--neon-cyan); }
 .val.pink { color: var(--neon-pink); }
 .val.dim { color: var(--text-dim); }
-
+ 
 /* ====== WIN POPUP ====== */
 .win-popup-overlay {
   position: fixed;
@@ -862,12 +888,12 @@ body {
   pointer-events: none;
   transition: opacity 0.4s ease;
 }
-
+ 
 .win-popup-overlay.show {
   opacity: 1;
   pointer-events: all;
 }
-
+ 
 .win-popup {
   background: var(--dark-card);
   border: 1px solid var(--neon-yellow);
@@ -879,22 +905,22 @@ body {
   box-shadow: 0 0 60px rgba(255,230,0,0.2);
   animation: popIn 0.5s cubic-bezier(0.175,0.885,0.32,1.275) both;
 }
-
+ 
 @keyframes popIn {
   from { transform: scale(0.5); opacity: 0; }
   to { transform: scale(1); opacity: 1; }
 }
-
+ 
 .win-emoji { font-size: 72px; margin-bottom: 16px; }
 .win-title { font-family: 'Orbitron', monospace; font-size: 28px; font-weight: 900; color: var(--neon-yellow); margin-bottom: 12px; }
 .win-sub { font-size: 16px; color: var(--text-dim); margin-bottom: 28px; line-height: 1.5; }
-
+ 
 .win-popup-btns {
   display: flex;
   gap: 12px;
   justify-content: center;
 }
-
+ 
 .btn-popup {
   padding: 12px 28px;
   border-radius: 10px;
@@ -906,12 +932,12 @@ body {
   transition: all 0.3s;
   border: none;
 }
-
+ 
 .btn-popup.primary { background: var(--neon-yellow); color: #000; }
 .btn-popup.primary:hover { box-shadow: 0 0 25px rgba(255,230,0,0.5); transform: translateY(-2px); }
 .btn-popup.secondary { background: transparent; border: 1px solid rgba(255,255,255,0.2); color: var(--text-dim); }
 .btn-popup.secondary:hover { border-color: var(--text-dim); }
-
+ 
 /* ====== FOOTER ====== */
 .dash-footer {
   text-align: center;
@@ -919,19 +945,19 @@ body {
   margin-top: 48px;
   border-top: 1px solid rgba(255,255,255,0.05);
 }
-
+ 
 .footer-text {
   font-size: 13px;
   color: var(--text-dim);
   letter-spacing: 2px;
 }
-
+ 
 .footer-text span { color: var(--neon-pink); }
-
+ 
 /* ====== WHACK-A-MOLE ====== */
 #wam-game { display: none; }
 #wam-game.show { display: block; }
-
+ 
 .wam-meta {
   display: flex;
   justify-content: center;
@@ -939,14 +965,14 @@ body {
   margin-bottom: 20px;
   flex-wrap: wrap;
 }
-
+ 
 .wam-stat { text-align: center; }
 .wam-stat-label { font-size: 12px; color: var(--text-dim); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px; }
 .wam-stat-val { font-family: 'Orbitron', monospace; font-size: 28px; font-weight: 700; color: var(--neon-purple); }
 .wam-stat-val.cyan { color: var(--neon-cyan); }
 .wam-stat-val.yellow { color: var(--neon-yellow); }
 .wam-stat-val.pink { color: var(--neon-pink); }
-
+ 
 .wam-difficulty {
   display: flex;
   justify-content: center;
@@ -954,7 +980,7 @@ body {
   margin-bottom: 20px;
   flex-wrap: wrap;
 }
-
+ 
 .wam-diff-btn {
   padding: 7px 18px;
   background: transparent;
@@ -970,7 +996,7 @@ body {
 }
 .wam-diff-btn.active { border-color: var(--neon-purple); color: var(--neon-purple); background: rgba(191,0,255,0.1); box-shadow: 0 0 12px rgba(191,0,255,0.2); }
 .wam-diff-btn:hover:not(.active) { border-color: rgba(255,255,255,0.3); color: var(--text-primary); }
-
+ 
 .wam-status {
   text-align: center;
   font-family: 'Orbitron', monospace;
@@ -980,7 +1006,7 @@ body {
   min-height: 24px;
   letter-spacing: 1px;
 }
-
+ 
 .wam-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -988,7 +1014,7 @@ body {
   max-width: 340px;
   margin: 0 auto 24px;
 }
-
+ 
 .wam-hole {
   aspect-ratio: 1;
   background: radial-gradient(ellipse at 50% 70%, #1a0a2e 60%, #0d0d1a 100%);
@@ -1003,9 +1029,9 @@ body {
   transition: border-color 0.2s;
   user-select: none;
 }
-
+ 
 .wam-hole:hover { border-color: rgba(191,0,255,0.35); }
-
+ 
 .wam-mole {
   font-size: 38px;
   line-height: 1;
@@ -1015,14 +1041,14 @@ body {
   padding-bottom: 4px;
   filter: drop-shadow(0 0 8px rgba(191,0,255,0.6));
 }
-
+ 
 .wam-hole.up .wam-mole { transform: translateY(0%); }
 .wam-hole.whacked .wam-mole { filter: drop-shadow(0 0 16px var(--neon-yellow)); }
-
+ 
 .wam-hole.up { border-color: rgba(191,0,255,0.6); box-shadow: 0 0 20px rgba(191,0,255,0.2); }
 .wam-hole.bomb { border-color: rgba(255,0,100,0.6); box-shadow: 0 0 20px rgba(255,0,100,0.2); }
 .wam-hole.whacked { border-color: var(--neon-yellow); box-shadow: 0 0 25px rgba(255,230,0,0.4); }
-
+ 
 .wam-hit-fx {
   position: absolute;
   top: 50%; left: 50%;
@@ -1032,12 +1058,12 @@ body {
   animation: hitPop 0.4s ease forwards;
   z-index: 10;
 }
-
+ 
 @keyframes hitPop {
   0% { transform: translate(-50%,-50%) scale(0.5); opacity: 1; }
   100% { transform: translate(-50%,-120%) scale(1.4); opacity: 0; }
 }
-
+ 
 .wam-timer-bar-wrap {
   max-width: 340px;
   margin: 0 auto 16px;
@@ -1046,7 +1072,7 @@ body {
   border-radius: 4px;
   overflow: hidden;
 }
-
+ 
 .wam-timer-bar {
   height: 100%;
   background: linear-gradient(90deg, var(--neon-purple), var(--neon-pink));
@@ -1054,14 +1080,14 @@ body {
   transition: width 0.1s linear;
   width: 100%;
 }
-
+ 
 .wam-controls {
   display: flex;
   justify-content: center;
   gap: 12px;
   flex-wrap: wrap;
 }
-
+ 
 .btn-wam-start {
   padding: 12px 32px;
   background: linear-gradient(135deg, var(--neon-purple), var(--neon-pink));
@@ -1076,8 +1102,8 @@ body {
   transition: all 0.3s;
 }
 .btn-wam-start:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(191,0,255,0.4); }
-
-
+ 
+ 
 @media (max-width: 600px) {
   .quiz-options { grid-template-columns: 1fr; }
   .memory-board { grid-template-columns: repeat(4, 1fr); gap: 7px; }
@@ -1088,27 +1114,27 @@ body {
   .score-value { font-size: 22px; }
   .games-grid { grid-template-columns: 1fr; }
 }
-
+ 
 /* GLOW ANIMATIONS */
 @keyframes neonPulse {
   0%, 100% { text-shadow: 0 0 10px var(--neon-cyan), 0 0 30px var(--neon-cyan); }
   50% { text-shadow: 0 0 5px var(--neon-cyan), 0 0 15px var(--neon-cyan); }
 }
-
+ 
 .shake {
   animation: shake 0.4s ease;
 }
-
+ 
 @keyframes shake {
   0%, 100% { transform: translateX(0); }
   25% { transform: translateX(-8px); }
   75% { transform: translateX(8px); }
 }
-
+ 
 .rps-bounce {
   animation: bounce 0.4s ease;
 }
-
+ 
 @keyframes bounce {
   0% { transform: scale(1); }
   30% { transform: scale(1.25); }
@@ -1142,7 +1168,7 @@ body {
 .qb-score-name { font-size: 13px; color: var(--text-dim); letter-spacing: 1px; margin-bottom: 6px; font-weight: 600; }
 .qb-score-val { font-family: 'Orbitron', monospace; font-size: 32px; font-weight: 900; color: var(--neon-cyan); }
 .qb-score-box.pink .qb-score-val { color: var(--neon-pink); }
-
+ 
 /* Speed bonus flash */
 .speed-bonus {
   display: inline-block;
@@ -1160,7 +1186,7 @@ body {
   0% { transform: scale(0.5); opacity: 0; }
   100% { transform: scale(1); opacity: 1; }
 }
-
+ 
 /* ====== MODE SELECT BTN (missing style fix) ====== */
 .btn-ttt-mode {
   display: flex;
@@ -1198,7 +1224,7 @@ body {
   box-shadow: 0 8px 28px rgba(0,255,247,0.25), 0 0 0 1px rgba(0,255,247,0.15);
 }
 .btn-ttt-mode:active { transform: translateY(-1px) scale(1.01); }
-
+ 
 /* Quiz mode buttons use pink accent */
 .btn-ttt-mode.quiz-mode {
   border-color: rgba(255,0,170,0.2);
@@ -1208,7 +1234,7 @@ body {
   color: var(--neon-pink);
   box-shadow: 0 8px 28px rgba(255,0,170,0.25), 0 0 0 1px rgba(255,0,170,0.15);
 }
-
+ 
 /* MODE SELECT WRAPPER */
 .mode-select-container {
   text-align: center;
@@ -1242,7 +1268,7 @@ body {
   justify-content: center;
   flex-wrap: wrap;
 }
-
+ 
 /* IMPROVED JOIN PANEL */
 .join-panel-inner {
   background: var(--dark-card2);
@@ -1262,7 +1288,7 @@ body {
   margin-bottom: 14px;
   text-align: center;
 }
-
+ 
 .mode-screen {
   text-align: center;
   padding: 8px 0 24px;
@@ -1279,9 +1305,9 @@ body {
 }
 .mode-screen-title.pink { background: linear-gradient(135deg,#fff,var(--neon-pink)); -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text; }
 .mode-screen-sub { font-size:13px;color:var(--text-dim);letter-spacing:2px;text-transform:uppercase;margin-bottom:28px; }
-
+ 
 .mode-btn-grid { display:flex;flex-direction:column;gap:12px;max-width:360px;margin:0 auto 20px; }
-
+ 
 .mode-btn {
   display: flex;
   align-items: center;
@@ -1317,7 +1343,7 @@ body {
 .mode-btn-desc { font-size:12px;color:var(--text-dim);line-height:1.4; }
 .mode-btn-arrow { color:var(--btn-color,var(--neon-cyan));font-size:18px;opacity:0.5;transition:all 0.2s; }
 .mode-btn:hover .mode-btn-arrow { opacity:1;transform:translateX(4px); }
-
+ 
 /* JOIN PANEL */
 .join-panel {
   background: var(--dark-card2);
@@ -1347,7 +1373,7 @@ body {
 .join-code-input.cyan:focus { border-color:var(--neon-cyan);box-shadow:0 0 16px rgba(0,255,247,0.2); }
 .join-code-input.pink { background:rgba(255,0,170,0.05);border:1px solid rgba(255,0,170,0.2); }
 .join-code-input.pink:focus { border-color:var(--neon-pink);box-shadow:0 0 16px rgba(255,0,170,0.2); }
-
+ 
 /* LOBBY */
 .lobby-screen { text-align:center;padding:16px 0;animation:cardReveal 0.4s ease both; }
 .lobby-code-label { font-family:'Orbitron',monospace;font-size:11px;color:var(--text-dim);letter-spacing:3px;text-transform:uppercase;margin-bottom:14px; }
@@ -1370,7 +1396,7 @@ body {
 .lobby-hint { font-size:13px;color:var(--text-dim);margin-bottom:16px; }
 .lobby-waiting { font-size:14px;color:var(--neon-yellow);font-weight:600;letter-spacing:1px;animation:neonPulse 1.5s infinite; }
 .conn-status-bar { text-align:center;padding:10px 0 14px;font-size:14px;font-weight:600;letter-spacing:0.5px;min-height:20px; }
-
+ 
 /* BTN CONNECT */
 .btn-connect {
   padding: 12px 24px;
@@ -1388,13 +1414,105 @@ body {
 .btn-connect.cyan:hover { box-shadow:0 6px 20px rgba(0,255,247,0.4);transform:translateY(-2px); }
 .btn-connect.pink { background:linear-gradient(135deg,var(--neon-pink),var(--neon-purple));color:#fff; }
 .btn-connect.pink:hover { box-shadow:0 6px 20px rgba(255,0,170,0.4);transform:translateY(-2px); }
-
+ 
+/* ====== FRIENDS PANEL ====== */
+.friends-section {
+  background: var(--dark-card);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 20px;
+  padding: 24px;
+}
+.friends-add-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+.friends-add-row input {
+  flex: 1;
+  min-width: 160px;
+  padding: 11px 14px;
+  background: rgba(0,255,247,0.05);
+  border: 1px solid rgba(0,255,247,0.2);
+  border-radius: 10px;
+  color: var(--text-primary);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 15px;
+  outline: none;
+}
+.friends-add-row input:focus { border-color: var(--neon-cyan); box-shadow: 0 0 12px rgba(0,255,247,0.2); }
+.friends-add-row button {
+  padding: 11px 22px;
+  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  font-family: 'Orbitron', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.friends-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.friend-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: var(--dark-card2);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.friend-name { font-weight: 600; font-size: 15px; }
+.friend-actions { display: flex; gap: 8px; }
+.friend-actions button {
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: transparent;
+  color: var(--text-dim);
+  transition: all 0.2s;
+}
+.friend-actions .invite-btn:hover { border-color: var(--neon-cyan); color: var(--neon-cyan); }
+.friend-actions .remove-btn:hover { border-color: var(--neon-pink); color: var(--neon-pink); }
+.friends-empty { color: var(--text-dim); font-size: 14px; text-align: center; padding: 12px 0; }
+.friends-hint { font-size: 12px; color: var(--text-dim); margin-bottom: 16px; line-height: 1.5; }
+ 
+/* Invite-a-friend button inside a multiplayer lobby */
+.btn-invite-friend {
+  display: block;
+  margin: 0 auto 16px;
+  padding: 10px 22px;
+  background: transparent;
+  border: 1px dashed rgba(255,230,0,0.4);
+  border-radius: 10px;
+  color: var(--neon-yellow);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.btn-invite-friend:hover { border-style: solid; box-shadow: 0 0 14px rgba(255,230,0,0.2); }
+ 
 </style>
 </head>
 <body>
-
+ 
 <canvas id="particles-canvas"></canvas>
-
+ 
 <!-- LOGIN PAGE -->
 <div id="login-page" class="page active">
   <div class="login-container">
@@ -1409,7 +1527,7 @@ body {
     <button class="btn-start" onclick="startPlaying()">▶ Start Playing</button>
   </div>
 </div>
-
+ 
 <!-- DASHBOARD PAGE -->
 <div id="dashboard-page" class="page">
   <div class="dashboard-inner">
@@ -1421,71 +1539,88 @@ body {
         <button class="nav-btn" onclick="logout()">⏻ Logout</button>
       </div>
     </header>
-
-    <div class="dash-hero">
-      <h1>Choose Your Game</h1>
-      <p>Pick a challenge and prove your skills</p>
+ 
+    <div class="dashboard-columns">
+      <div class="dashboard-main">
+        <div class="dash-hero">
+          <h1>Choose Your Game</h1>
+          <p>Pick a challenge and prove your skills</p>
+        </div>
+ 
+        <div class="games-grid">
+          <div class="game-card" onclick="openGame('ttt')">
+            <span class="card-icon">❌⭕</span>
+            <div class="card-title">Tic Tac Toe</div>
+            <div class="card-desc">Beat the unbeatable AI, or host a room and challenge a friend online with a Room Code!</div>
+            <button class="btn-play">Play Now</button>
+          </div>
+          <div class="game-card" onclick="openGame('quiz')">
+            <span class="card-icon">🏏</span>
+            <div class="card-title">Cricket Quiz</div>
+            <div class="card-desc">100+ questions across IPL, World Cups, records & legends — pick your difficulty, never repeats! Solo or challenge a friend online.</div>
+            <button class="btn-play">Play Now</button>
+          </div>
+          <div class="game-card" onclick="openGame('rps')">
+            <span class="card-icon">✊✋✌️</span>
+            <div class="card-title">Rock Paper Scissors</div>
+            <div class="card-desc">The ultimate hand game! Challenge the computer in a best-of-all-time showdown.</div>
+            <button class="btn-play">Play Now</button>
+          </div>
+          <div class="game-card" onclick="openGame('wam')">
+            <span class="card-icon">🔨🐹</span>
+            <div class="card-title">Whack-a-Mole</div>
+            <div class="card-desc">Smash moles as fast as you can! Test your reflexes in this lightning-speed reaction game.</div>
+            <button class="btn-play">Play Now</button>
+          </div>
+        </div>
+ 
+        <!-- LEADERBOARD -->
+        <div class="leaderboard-section" id="leaderboard-section">
+          <div class="section-title">🏆 Leaderboard</div>
+          <div class="lb-tabs">
+            <button class="lb-tab active" onclick="switchLBTab('all',this)">🌐 All</button>
+            <button class="lb-tab" onclick="switchLBTab('Tic Tac Toe',this)">❌⭕ TTT</button>
+            <button class="lb-tab" onclick="switchLBTab('Cricket Quiz',this)">🏏 Quiz</button>
+            <button class="lb-tab" onclick="switchLBTab('Quiz Battle',this)">⚔️ Battle</button>
+            <button class="lb-tab" onclick="switchLBTab('Rock Paper Scissors',this)">✊ RPS</button>
+            <button class="lb-tab" onclick="switchLBTab('Whack-a-Mole',this)">🔨 Mole</button>
+          </div>
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Player</th>
+                <th>Game</th>
+                <th>Score</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-body">
+              <tr><td colspan="4" style="text-align:center;color:var(--text-dim);padding:20px;">No records yet. Play some games!</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+ 
+      <!-- FRIENDS SIDEBAR -->
+      <aside class="dashboard-sidebar">
+        <div class="friends-section" id="friends-section">
+          <div class="section-title">👥 Friends</div>
+          <div class="friends-hint">Save friends here for one-tap invites. This list lives on this device/browser only — it doesn't sync to your friend's phone, but the invite link itself works across any device.</div>
+          <div class="friends-add-row">
+            <input type="text" id="new-friend-name" placeholder="Friend's name" maxlength="20">
+            <button onclick="addFriendUI()">+ Add Friend</button>
+          </div>
+          <ul class="friends-list" id="friends-list"></ul>
+        </div>
+      </aside>
     </div>
-
-    <div class="games-grid">
-      <div class="game-card" onclick="openGame('ttt')">
-        <span class="card-icon">❌⭕</span>
-        <div class="card-title">Tic Tac Toe</div>
-        <div class="card-desc">Beat the unbeatable AI, or host a room and challenge a friend online with a Room Code!</div>
-        <button class="btn-play">Play Now</button>
-      </div>
-      <div class="game-card" onclick="openGame('quiz')">
-        <span class="card-icon">🏏</span>
-        <div class="card-title">IPL 2026 Quiz</div>
-        <div class="card-desc">Solo or challenge a friend online! Fastest correct answer earns bonus points. Who's the IPL master?</div>
-        <button class="btn-play">Play Now</button>
-      </div>
-      <div class="game-card" onclick="openGame('rps')">
-        <span class="card-icon">✊✋✌️</span>
-        <div class="card-title">Rock Paper Scissors</div>
-        <div class="card-desc">The ultimate hand game! Challenge the computer in a best-of-all-time showdown.</div>
-        <button class="btn-play">Play Now</button>
-      </div>
-      <div class="game-card" onclick="openGame('wam')">
-        <span class="card-icon">🔨🐹</span>
-        <div class="card-title">Whack-a-Mole</div>
-        <div class="card-desc">Smash moles as fast as you can! Test your reflexes in this lightning-speed reaction game.</div>
-        <button class="btn-play">Play Now</button>
-      </div>
-    </div>
-
-    <!-- LEADERBOARD -->
-    <div class="leaderboard-section" id="leaderboard-section">
-      <div class="section-title">🏆 Leaderboard</div>
-      <div class="lb-tabs">
-        <button class="lb-tab active" onclick="switchLBTab('all',this)">🌐 All</button>
-        <button class="lb-tab" onclick="switchLBTab('Tic Tac Toe',this)">❌⭕ TTT</button>
-        <button class="lb-tab" onclick="switchLBTab('IPL 2026 Quiz',this)">🏏 Quiz</button>
-        <button class="lb-tab" onclick="switchLBTab('Quiz Battle',this)">⚔️ Battle</button>
-        <button class="lb-tab" onclick="switchLBTab('Rock Paper Scissors',this)">✊ RPS</button>
-        <button class="lb-tab" onclick="switchLBTab('Whack-a-Mole',this)">🔨 Mole</button>
-      </div>
-      <table class="leaderboard-table">
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Player</th>
-            <th>Game</th>
-            <th>Score</th>
-          </tr>
-        </thead>
-        <tbody id="leaderboard-body">
-          <tr><td colspan="4" style="text-align:center;color:var(--text-dim);padding:20px;">No records yet. Play some games!</td></tr>
-        </tbody>
-      </table>
-    </div>
-
+ 
     <footer class="dash-footer">
       <div class="footer-text">Made with ❤️ by <span>Akhil Kumar</span> · Mini Game Zone &copy; 2026</div>
     </footer>
   </div>
 </div>
-
+ 
 <!-- GAME SCREEN -->
 <div id="game-screen" class="page">
   <div class="game-wrapper">
@@ -1493,10 +1628,10 @@ body {
       <button class="btn-back" onclick="goToDashboard()">← Back</button>
       <div class="game-title-bar" id="game-title-bar">Game</div>
     </div>
-
+ 
     <!-- TIC TAC TOE -->
     <div id="ttt-game">
-
+ 
       <!-- MODE SELECT -->
       <div id="ttt-mode-select">
         <div class="mode-select-container">
@@ -1507,7 +1642,7 @@ body {
             <button class="btn-ttt-mode" onclick="tttSetMode('join')">🔗 Join Game</button>
           </div>
         </div>
-
+ 
         <!-- JOIN PANEL -->
         <div id="ttt-join-panel" style="display:none;">
           <div class="join-panel-inner">
@@ -1519,7 +1654,7 @@ body {
           </div>
         </div>
       </div>
-
+ 
       <!-- MULTIPLAYER LOBBY -->
       <div id="ttt-lobby" style="display:none;">
         <div class="lobby-screen">
@@ -1528,14 +1663,15 @@ body {
             <div class="lobby-code-val cyan" id="ttt-room-code"></div>
           </div>
           <div class="lobby-hint">Share this code with your friend to join</div>
+          <button class="btn-invite-friend" onclick="inviteFriendForRoom('ttt')">👥 Invite a Saved Friend</button>
           <button class="btn-connect cyan" style="margin-bottom:20px;" onclick="tttCopyCode()">📋 Copy Code</button>
           <div id="ttt-lobby-status" class="lobby-waiting">⏳ Waiting for opponent to join...</div>
         </div>
       </div>
-
+ 
       <!-- CONNECTION STATUS -->
       <div id="ttt-conn-status" style="display:none;" class="conn-status-bar"></div>
-
+ 
       <!-- GAME AREA -->
       <div id="ttt-game-area" style="display:none;">
         <div class="ttt-score">
@@ -1560,12 +1696,21 @@ body {
         </div>
       </div>
     </div>
-
+ 
     <!-- QUIZ GAME -->
     <div id="quiz-game">
-
+ 
       <!-- MODE SELECT -->
       <div id="quiz-mode-select">
+        <div class="mode-select-container">
+          <div class="mode-select-label" style="--line-color: rgba(255,0,170,0.25);">Difficulty</div>
+          <div class="wam-difficulty" id="quiz-diff-select">
+            <button class="wam-diff-btn active" onclick="quizSetDifficulty('mixed',this)">🎲 Mixed</button>
+            <button class="wam-diff-btn" onclick="quizSetDifficulty('easy',this)">🟢 Easy</button>
+            <button class="wam-diff-btn" onclick="quizSetDifficulty('medium',this)">🟡 Medium</button>
+            <button class="wam-diff-btn" onclick="quizSetDifficulty('hard',this)">🔴 Hard</button>
+          </div>
+        </div>
         <div class="mode-select-container">
           <div class="mode-select-label" style="--line-color: rgba(255,0,170,0.25);">Select Mode</div>
           <div class="mode-btn-row">
@@ -1584,7 +1729,7 @@ body {
           </div>
         </div>
       </div>
-
+ 
       <!-- MULTIPLAYER LOBBY -->
       <div id="quiz-lobby" style="display:none;">
         <div class="lobby-screen">
@@ -1593,14 +1738,15 @@ body {
             <div class="lobby-code-val pink" id="quiz-room-code-display"></div>
           </div>
           <div class="lobby-hint">Share this code with your opponent</div>
+          <button class="btn-invite-friend" onclick="inviteFriendForRoom('quiz')">👥 Invite a Saved Friend</button>
           <button class="btn-connect pink" style="margin-bottom:20px;" onclick="quizCopyCode()">📋 Copy Code</button>
           <div id="quiz-lobby-status" class="lobby-waiting">⏳ Waiting for opponent...</div>
         </div>
       </div>
-
+ 
       <!-- CONN STATUS -->
       <div id="quiz-conn-status" style="display:none;" class="conn-status-bar"></div>
-
+ 
       <!-- VERSUS BANNER (multiplayer only) -->
       <div id="quiz-vs-banner" style="display:none;">
         <div class="qb-score-row">
@@ -1616,7 +1762,7 @@ body {
         </div>
         <div id="qb-round-info" style="text-align:center;font-size:13px;color:var(--text-dim);margin-bottom:8px;letter-spacing:1px;"></div>
       </div>
-
+ 
       <!-- SOLO QUIZ META -->
       <div id="quiz-solo-meta" style="display:none;">
         <div class="quiz-meta">
@@ -1627,7 +1773,7 @@ body {
           <span class="quiz-score-display" id="quiz-score-disp">Score: 0</span>
         </div>
       </div>
-
+ 
       <!-- TIMER BAR (shared) -->
       <div id="quiz-timer-wrap" style="display:none;max-width:600px;margin:0 auto 12px;">
         <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-dim);margin-bottom:4px;">
@@ -1637,16 +1783,16 @@ body {
           <div id="quiz-timer-bar" style="height:100%;background:linear-gradient(90deg,var(--neon-cyan),var(--neon-green));border-radius:4px;transition:width 0.1s linear;width:100%;"></div>
         </div>
       </div>
-
+ 
       <!-- QUESTION + OPTIONS -->
       <div id="quiz-question" style="display:none;" class="quiz-question"></div>
       <div id="quiz-options" style="display:none;" class="quiz-options"></div>
-
+ 
       <!-- QUESTION RESULT FLASH (multiplayer) -->
       <div id="qb-answer-flash" style="display:none;text-align:center;padding:10px 0;font-family:'Orbitron',monospace;font-size:14px;font-weight:700;letter-spacing:1px;min-height:28px;"></div>
-
+ 
       <button class="btn-next" id="btn-next" onclick="quizNext()">Next →</button>
-
+ 
       <!-- SOLO RESULT -->
       <div class="quiz-result" id="quiz-result">
         <div style="font-size:48px;margin-bottom:16px;" id="result-emoji">🏆</div>
@@ -1656,7 +1802,7 @@ body {
         <br>
         <button class="btn-restart" onclick="goToDashboard()" style="display:inline-block;border-color:var(--neon-pink);color:var(--neon-pink);">↩ Dashboard</button>
       </div>
-
+ 
       <!-- BATTLE RESULT -->
       <div id="qb-final-result" style="display:none;text-align:center;padding:24px 0;">
         <div id="qb-winner-emoji" style="font-size:64px;margin-bottom:12px;">🏆</div>
@@ -1680,7 +1826,7 @@ body {
         </div>
       </div>
     </div>
-
+ 
     <!-- ROCK PAPER SCISSORS -->
     <div id="rps-game">
       <div class="rps-score-row">
@@ -1697,7 +1843,7 @@ body {
           <div class="val pink" id="rps-c-score">0</div>
         </div>
       </div>
-
+ 
       <div class="rps-arena">
         <div class="rps-player">
           <div class="rps-label">You</div>
@@ -1709,9 +1855,9 @@ body {
           <div class="rps-hand pink" id="rps-c-hand">❓</div>
         </div>
       </div>
-
+ 
       <div class="rps-result-text" id="rps-result"></div>
-
+ 
       <div class="rps-choices">
         <button class="rps-choice-btn" onclick="rpsPlay('rock')" title="Rock">✊</button>
         <button class="rps-choice-btn" onclick="rpsPlay('paper')" title="Paper">✋</button>
@@ -1719,7 +1865,7 @@ body {
       </div>
       <button class="btn-restart" onclick="rpsReset()">↺ Reset Scores</button>
     </div>
-
+ 
     <!-- WHACK-A-MOLE -->
     <div id="wam-game">
       <div class="wam-difficulty">
@@ -1758,7 +1904,7 @@ body {
     </div>
   </div>
 </div>
-
+ 
 <!-- WIN POPUP -->
 <div class="win-popup-overlay" id="win-popup-overlay">
   <div class="win-popup">
@@ -1771,7 +1917,7 @@ body {
     </div>
   </div>
 </div>
-
+ 
 <script>
 // ============================================================
 // PARTICLES
@@ -1779,16 +1925,16 @@ body {
 const canvas = document.getElementById('particles-canvas');
 const ctx = canvas.getContext('2d');
 let particles = [];
-
+ 
 function resizeCanvas() {
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
 }
 resizeCanvas();
 window.addEventListener('resize', resizeCanvas);
-
+ 
 const COLORS = ['#00fff7','#ff00aa','#ffe600','#00ff88','#bf00ff'];
-
+ 
 for (let i = 0; i < 80; i++) {
   particles.push({
     x: Math.random() * canvas.width,
@@ -1800,7 +1946,7 @@ for (let i = 0; i < 80; i++) {
     alpha: Math.random() * 0.5 + 0.1
   });
 }
-
+ 
 function animateParticles() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   for (const p of particles) {
@@ -1835,18 +1981,18 @@ function animateParticles() {
   requestAnimationFrame(animateParticles);
 }
 animateParticles();
-
+ 
 // ============================================================
 // SOUND EFFECTS
 // ============================================================
 const AudioCtx = window.AudioContext || window.webkitAudioContext;
 let audioCtx;
-
+ 
 function getAudioCtx() {
   if (!audioCtx) audioCtx = new AudioCtx();
   return audioCtx;
 }
-
+ 
 function playSound(type) {
   try {
     const ac = getAudioCtx();
@@ -1885,17 +2031,17 @@ function playSound(type) {
     }
   } catch(e) {}
 }
-
+ 
 // ============================================================
 // PAGE NAVIGATION
 // ============================================================
 let playerName = '';
-
+ 
 function showPage(id) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById(id).classList.add('active');
 }
-
+ 
 function startPlaying() {
   playSound('click');
   const input = document.getElementById('player-name-input');
@@ -1911,13 +2057,15 @@ function startPlaying() {
   document.getElementById('welcome-text').textContent = `Welcome, ${name}!`;
   showPage('dashboard-page');
   renderLeaderboard();
+  renderFriendsList();
+  handleInviteLinkOnLoad();
 }
-
+ 
 function logout() {
   playSound('click');
   showPage('login-page');
 }
-
+ 
 function goToDashboard() {
   playSound('click');
   closePopup();
@@ -1935,8 +2083,9 @@ function goToDashboard() {
   }
   showPage('dashboard-page');
   renderLeaderboard();
+  renderFriendsList();
 }
-
+ 
 // Try auto-login
 window.addEventListener('load', () => {
   const saved = localStorage.getItem('mgz_player');
@@ -1944,18 +2093,28 @@ window.addEventListener('load', () => {
     playerName = saved;
     document.getElementById('player-name-input').value = saved;
     document.getElementById('welcome-text').textContent = `Welcome, ${saved}!`;
+ 
+    // If this page was opened via a friend's invite link, skip straight
+    // to the dashboard + join screen instead of requiring another click.
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('room') && params.get('game')) {
+      showPage('dashboard-page');
+      renderLeaderboard();
+      renderFriendsList();
+      handleInviteLinkOnLoad();
+    }
   }
 });
-
+ 
 document.getElementById('player-name-input').addEventListener('keydown', e => {
   if (e.key === 'Enter') startPlaying();
 });
-
+ 
 // ============================================================
 // LEADERBOARD
 // ============================================================
 let currentLBTab = 'all';
-
+ 
 function saveScore(game, score) {
   const key = `mgz_scores_${game.replace(/\s+/g,'_')}`;
   const records = JSON.parse(localStorage.getItem(key) || '[]');
@@ -1968,7 +2127,7 @@ function saveScore(game, score) {
   all.sort((a, b) => b.score - a.score);
   localStorage.setItem('mgz_scores_all', JSON.stringify(all.slice(0, 50)));
 }
-
+ 
 function switchLBTab(tab, btn) {
   playSound('click');
   currentLBTab = tab;
@@ -1976,7 +2135,7 @@ function switchLBTab(tab, btn) {
   btn.classList.add('active');
   renderLeaderboard();
 }
-
+ 
 function renderLeaderboard() {
   let records;
   if (currentLBTab === 'all') {
@@ -2000,17 +2159,146 @@ function renderLeaderboard() {
     </tr>
   `).join('');
 }
-
+ 
 function clearLeaderboard() {
   playSound('click');
   if (confirm('Clear ALL leaderboard scores for every game?')) {
-    ['all','Tic_Tac_Toe','IPL_2026_Quiz','Memory_Cards','Rock_Paper_Scissors','Whack-a-Mole'].forEach(k => {
+    ['all','Tic_Tac_Toe','Cricket_Quiz','Quiz_Battle','Rock_Paper_Scissors','Whack-a-Mole'].forEach(k => {
       localStorage.removeItem(`mgz_scores_${k}`);
     });
     renderLeaderboard();
   }
 }
-
+ 
+// ============================================================
+// FRIENDS SYSTEM
+// ============================================================
+// Local-device friends list: saved per browser via localStorage.
+// This does NOT sync between your friend's device and yours — it's a
+// personal shortcut list. The invite LINK it generates, however, does
+// work across devices, since it just embeds the real room code that
+// your existing PeerJS host/join system already handles.
+const FRIENDS_KEY = 'mgz_friends';
+ 
+function getFriends() {
+  try { return JSON.parse(localStorage.getItem(FRIENDS_KEY) || '[]'); }
+  catch(e) { return []; }
+}
+ 
+function saveFriends(list) {
+  localStorage.setItem(FRIENDS_KEY, JSON.stringify(list));
+}
+ 
+function addFriendUI() {
+  playSound('click');
+  const input = document.getElementById('new-friend-name');
+  const name = input.value.trim();
+  if (!name) return;
+  const friends = getFriends();
+  if (friends.some(f => f.name.toLowerCase() === name.toLowerCase())) {
+    input.value = '';
+    return;
+  }
+  friends.push({ name, lastRoom: '', lastGame: '' });
+  saveFriends(friends);
+  input.value = '';
+  renderFriendsList();
+}
+ 
+function removeFriend(name) {
+  playSound('click');
+  saveFriends(getFriends().filter(f => f.name.toLowerCase() !== name.toLowerCase()));
+  renderFriendsList();
+}
+ 
+function renderFriendsList() {
+  const listEl = document.getElementById('friends-list');
+  if (!listEl) return;
+  const friends = getFriends();
+  if (!friends.length) {
+    listEl.innerHTML = `<li class="friends-empty">No friends saved yet — add one above!</li>`;
+    return;
+  }
+  listEl.innerHTML = friends.map(f => `
+    <li class="friend-item">
+      <span class="friend-name">${f.name}</span>
+      <span class="friend-actions">
+        <button class="invite-btn" onclick="quickInviteFriend('${f.name.replace(/'/g,"\\'")}')">🔗 Invite</button>
+        <button class="remove-btn" onclick="removeFriend('${f.name.replace(/'/g,"\\'")}')">✕ Remove</button>
+      </span>
+    </li>
+  `).join('');
+}
+ 
+// Builds a shareable link that encodes which game + room code to join,
+// e.g. https://yoursite.com/?game=ttt&room=ABC123
+function buildInviteLink(game, roomCode) {
+  const url = new URL(window.location.href);
+  url.search = '';
+  url.searchParams.set('game', game);
+  url.searchParams.set('room', roomCode);
+  return url.toString();
+}
+ 
+function copyInviteLink(game, roomCode, friendName) {
+  const link = buildInviteLink(game, roomCode);
+  navigator.clipboard.writeText(link).catch(() => {});
+  if (friendName) {
+    const friends = getFriends();
+    const f = friends.find(fr => fr.name.toLowerCase() === friendName.toLowerCase());
+    if (f) { f.lastRoom = roomCode; f.lastGame = game; saveFriends(friends); }
+  }
+  alert(`Invite link copied!${friendName ? ' Send it to ' + friendName + '.' : ''}\n${link}`);
+}
+ 
+// Called from the dashboard's Friends list — no active room yet, so
+// just remind the user to host a game first.
+function quickInviteFriend(name) {
+  playSound('click');
+  alert(`Go host a Tic Tac Toe or Cricket Quiz Battle first, then tap "Invite a Saved Friend" in the lobby to send ${name} a direct link!`);
+}
+ 
+// Called from inside a live TTT/Quiz hosting lobby via the
+// "👥 Invite a Saved Friend" button.
+function inviteFriendForRoom(game) {
+  const friends = getFriends();
+  if (!friends.length) {
+    alert('No saved friends yet! Add one from the dashboard\'s Friends section first.');
+    return;
+  }
+  const names = friends.map(f => f.name);
+  const choice = prompt(`Invite which friend?\n${names.join(', ')}`, names[0]);
+  if (!choice) return;
+  const roomCode = game === 'ttt' ? tttRoomCode : quizRoomCode;
+  copyInviteLink(game, roomCode, choice);
+}
+ 
+// On page load, if the URL has ?game=...&room=..., auto-fill the right
+// join box so a friend just has to click Connect (or we could even
+// auto-connect — kept manual here so they can confirm their name first).
+function handleInviteLinkOnLoad() {
+  const params = new URLSearchParams(window.location.search);
+  const room = params.get('room');
+  const game = params.get('game');
+  if (!room || !game) return;
+ 
+  if (game === 'ttt') {
+    openGame('ttt');
+    tttSetMode('join');
+    setTimeout(() => {
+      const input = document.getElementById('ttt-room-input');
+      if (input) input.value = room;
+    }, 100);
+  } else if (game === 'quiz') {
+    openGame('quiz');
+    quizSetMode('join');
+    setTimeout(() => {
+      const input = document.getElementById('quiz-room-input');
+      if (input) input.value = room;
+    }, 100);
+  }
+}
+ 
 // ============================================================
 // OPEN GAME
 // ============================================================
@@ -2021,10 +2309,10 @@ function openGame(type) {
     document.getElementById(id).classList.remove('show');
     document.getElementById(id).style.display = 'none';
   });
-
+ 
   const map = {
     ttt:    ['ttt-game',  '❌⭕ Tic Tac Toe'],
-    quiz:   ['quiz-game', '🏏 IPL 2026 Quiz'],
+    quiz:   ['quiz-game', '🏏 Cricket Quiz'],
     rps:    ['rps-game',  '✊ Rock Paper Scissors'],
     wam:    ['wam-game',  '🔨 Whack-a-Mole']
   };
@@ -2032,18 +2320,18 @@ function openGame(type) {
   document.getElementById('game-title-bar').textContent = title;
   document.getElementById(gameId).style.display = 'block';
   document.getElementById(gameId).classList.add('show');
-
+ 
   if (type === 'ttt')  initTTT();
   if (type === 'quiz') initQuiz();
   if (type === 'rps')  initRPS();
   if (type === 'wam')  initWAM();
 }
-
+ 
 // ============================================================
 // WIN POPUP
 // ============================================================
 let popupCallback = null;
-
+ 
 function showWinPopup(emoji, title, sub, btnLabel, callback) {
   document.getElementById('popup-emoji').textContent = emoji;
   document.getElementById('popup-title').textContent = title;
@@ -2053,12 +2341,12 @@ function showWinPopup(emoji, title, sub, btnLabel, callback) {
   document.getElementById('win-popup-overlay').classList.add('show');
   playSound('win');
 }
-
+ 
 function closePopup() {
   document.getElementById('win-popup-overlay').classList.remove('show');
   if (popupCallback) { popupCallback(); popupCallback = null; }
 }
-
+ 
 // ============================================================
 // TIC TAC TOE — vs CPU (Minimax) + Online Multiplayer (PeerJS)
 // ============================================================
@@ -2068,13 +2356,13 @@ let tttMode = null; // 'cpu' | 'host' | 'join'
 let tttMySymbol = 'X', tttOpponentSymbol = 'O', tttMyTurn = true;
 let tttPeer = null, tttConn = null, tttRoomCode = '';
 let tttOpponentName = 'Opponent';
-
+ 
 function initTTT() {
   tttSetMode(null);
   tttPlayerScore = 0; tttCPUScore = 0; tttDrawScore = 0;
   showTTTModeSelect();
 }
-
+ 
 function showTTTModeSelect() {
   document.getElementById('ttt-mode-select').style.display = 'block';
   document.getElementById('ttt-lobby').style.display = 'none';
@@ -2082,12 +2370,12 @@ function showTTTModeSelect() {
   document.getElementById('ttt-conn-status').style.display = 'none';
   document.getElementById('ttt-join-panel').style.display = 'none';
 }
-
+ 
 function tttSetMode(mode) {
   playSound('click');
   tttMode = mode;
   document.getElementById('ttt-join-panel').style.display = 'none';
-
+ 
   if (mode === 'cpu') {
     tttMySymbol = 'X'; tttOpponentSymbol = 'O'; tttMyTurn = true;
     document.getElementById('ttt-p-label').textContent = `${playerName||'You'} (X)`;
@@ -2102,33 +2390,33 @@ function tttSetMode(mode) {
     document.getElementById('ttt-join-panel').style.display = 'block';
   }
 }
-
+ 
 // ---- PEER HOST ----
 function tttStartHost() {
   tttRoomCode = Math.random().toString(36).substr(2,6).toUpperCase();
   setConnStatus('🔄 Setting up room...', 'var(--text-dim)');
-
+ 
   if (tttPeer) { tttPeer.destroy(); }
   tttPeer = new Peer('mgz-' + tttRoomCode, { debug: 0 });
-
+ 
   tttPeer.on('open', () => {
     document.getElementById('ttt-mode-select').style.display = 'none';
     document.getElementById('ttt-lobby').style.display = 'block';
     document.getElementById('ttt-room-code').textContent = tttRoomCode;
     document.getElementById('ttt-lobby-status').textContent = '⏳ Waiting for opponent to join...';
   });
-
+ 
   tttPeer.on('connection', (conn) => {
     tttConn = conn;
     setupConn(conn, 'host');
   });
-
+ 
   tttPeer.on('error', (e) => {
     setConnStatus('❌ Connection error. Try again.', 'var(--neon-pink)');
     showTTTModeSelect();
   });
 }
-
+ 
 // ---- PEER JOIN ----
 function tttJoinRoom() {
   const code = document.getElementById('ttt-room-input').value.trim().toUpperCase();
@@ -2137,21 +2425,21 @@ function tttJoinRoom() {
   tttRoomCode = code;
   setConnStatus('🔄 Connecting to room ' + code + '...', 'var(--neon-yellow)');
   document.getElementById('ttt-conn-status').style.display = 'block';
-
+ 
   if (tttPeer) { tttPeer.destroy(); }
   tttPeer = new Peer({ debug: 0 });
-
+ 
   tttPeer.on('open', () => {
     const conn = tttPeer.connect('mgz-' + code, { reliable: true });
     tttConn = conn;
     setupConn(conn, 'join');
   });
-
+ 
   tttPeer.on('error', () => {
     setConnStatus('❌ Room not found. Check the code!', 'var(--neon-pink)');
   });
 }
-
+ 
 function setupConn(conn, role) {
   conn.on('open', () => {
     if (role === 'host') {
@@ -2163,7 +2451,7 @@ function setupConn(conn, role) {
       setConnStatus('✅ Connected! Waiting for host...', 'var(--neon-green)');
     }
   });
-
+ 
   conn.on('data', (data) => {
     if (data.type === 'WELCOME') {
       tttMySymbol = data.symbol; // O for joiner
@@ -2184,7 +2472,7 @@ function setupConn(conn, role) {
       tttGameOver = true;
     }
   });
-
+ 
   conn.on('close', () => {
     if (tttMode !== 'cpu') {
       setConnStatus('⚠️ Connection lost.', 'var(--neon-pink)');
@@ -2193,24 +2481,24 @@ function setupConn(conn, role) {
     }
   });
 }
-
+ 
 function startMultiplayerGame(role) {
   document.getElementById('ttt-lobby').style.display = 'none';
   document.getElementById('ttt-mode-select').style.display = 'none';
   document.getElementById('ttt-conn-status').style.display = 'none';
   document.getElementById('ttt-game-area').style.display = 'block';
-
+ 
   const myName = playerName || 'You';
   document.getElementById('ttt-p-label').textContent = `${myName} (${tttMySymbol})`;
   document.getElementById('ttt-c-label').textContent = `${tttOpponentName} (${tttOpponentSymbol})`;
-
+ 
   tttPlayerScore = 0; tttCPUScore = 0; tttDrawScore = 0;
   tttBoardReset();
-
+ 
   const whose = tttMyTurn ? 'Your turn' : `${tttOpponentName}'s turn`;
   document.getElementById('ttt-status').textContent = `${whose} (${tttMyTurn ? tttMySymbol : tttOpponentSymbol})`;
 }
-
+ 
 function tttCopyCode() {
   navigator.clipboard.writeText(tttRoomCode).catch(() => {});
   playSound('click');
@@ -2218,14 +2506,14 @@ function tttCopyCode() {
   btn.textContent = '✅ Copied!';
   setTimeout(() => btn.textContent = '📋 Copy Code', 2000);
 }
-
+ 
 function setConnStatus(msg, color) {
   const el = document.getElementById('ttt-conn-status');
   el.style.display = 'block';
   el.style.color = color;
   el.textContent = msg;
 }
-
+ 
 function tttQuitMultiplayer() {
   if (tttConn) { try { tttConn.send({ type: 'QUIT' }); tttConn.close(); } catch(e) {} }
   if (tttPeer) { try { tttPeer.destroy(); } catch(e) {} }
@@ -2233,7 +2521,7 @@ function tttQuitMultiplayer() {
   tttPlayerScore = 0; tttCPUScore = 0; tttDrawScore = 0;
   showTTTModeSelect();
 }
-
+ 
 // ---- BOARD ----
 function tttBoardReset() {
   tttBoard = Array(9).fill('');
@@ -2241,7 +2529,7 @@ function tttBoardReset() {
   renderTTTBoard();
   updateTTTScores();
 }
-
+ 
 function renderTTTBoard() {
   const board = document.getElementById('ttt-board');
   board.style.gridTemplateColumns = 'repeat(3, 1fr)';
@@ -2256,17 +2544,17 @@ function renderTTTBoard() {
     board.appendChild(div);
   });
 }
-
+ 
 function updateTTTScores() {
   document.getElementById('ttt-p-score').textContent = tttPlayerScore;
   document.getElementById('ttt-c-score').textContent = tttCPUScore;
   document.getElementById('ttt-d-score').textContent = tttDrawScore;
 }
-
+ 
 function checkWinner(board, player) {
   return WIN_COMBOS.find(combo => combo.every(i => board[i] === player)) || null;
 }
-
+ 
 // ---- MINIMAX ----
 function minimax(board, depth, isMax, alpha, beta) {
   if (checkWinner(board, 'O')) return 10 - depth;
@@ -2298,7 +2586,7 @@ function minimax(board, depth, isMax, alpha, beta) {
     return best;
   }
 }
-
+ 
 function getBestMove(board) {
   const empty = board.map((c,i) => c===''?i:-1).filter(i=>i!==-1);
   if (empty.length === 9) return 4;
@@ -2314,7 +2602,7 @@ function getBestMove(board) {
   }
   return bestMove;
 }
-
+ 
 // ---- CLICK HANDLER ----
 function tttClick(index) {
   if (tttBoard[index] || tttGameOver) return;
@@ -2326,13 +2614,13 @@ function tttClick(index) {
   const symbol = tttMode === 'cpu' ? 'X' : tttMySymbol;
   tttBoard[index] = symbol;
   renderTTTBoard();
-
+ 
   // Send move to opponent
   if (tttMode !== 'cpu' && tttConn) {
     tttConn.send({ type: 'MOVE', index });
     tttMyTurn = false;
   }
-
+ 
   const win = checkWinner(tttBoard, symbol);
   if (win) {
     highlightWin(win);
@@ -2348,7 +2636,7 @@ function tttClick(index) {
     return;
   }
   if (tttBoard.every(c => c)) { tttDraw(); return; }
-
+ 
   if (tttMode === 'cpu') {
     document.getElementById('ttt-status').textContent = '🤖 CPU thinking...';
     tttGameOver = true;
@@ -2357,7 +2645,7 @@ function tttClick(index) {
     document.getElementById('ttt-status').textContent = `⏳ ${tttOpponentName}'s turn (${tttOpponentSymbol})`;
   }
 }
-
+ 
 // ---- RECEIVE OPPONENT MOVE ----
 function tttReceiveMove(index) {
   if (tttBoard[index] || tttGameOver) return;
@@ -2365,7 +2653,7 @@ function tttReceiveMove(index) {
   tttBoard[index] = tttOpponentSymbol;
   renderTTTBoard();
   tttMyTurn = true;
-
+ 
   const win = checkWinner(tttBoard, tttOpponentSymbol);
   if (win) {
     highlightWin(win);
@@ -2379,7 +2667,7 @@ function tttReceiveMove(index) {
   if (tttBoard.every(c => c)) { tttDraw(); return; }
   document.getElementById('ttt-status').textContent = `Your turn (${tttMySymbol})`;
 }
-
+ 
 // ---- CPU MOVE ----
 function tttCPUMove() {
   const move = getBestMove(tttBoard);
@@ -2399,7 +2687,7 @@ function tttCPUMove() {
   if (tttBoard.every(c => c)) { tttDraw(); return; }
   document.getElementById('ttt-status').textContent = 'Your turn (X)';
 }
-
+ 
 function tttDraw() {
   tttGameOver = true;
   tttDrawScore++;
@@ -2407,12 +2695,12 @@ function tttDraw() {
   document.getElementById('ttt-status').textContent = tttMode === 'cpu' ? "🤝 Draw — Best you can do!" : "🤝 It's a Draw!";
   playSound('click');
 }
-
+ 
 function highlightWin(combo) {
   const cells = document.querySelectorAll('.ttt-cell');
   combo.forEach(i => cells[i] && cells[i].classList.add('win'));
 }
-
+ 
 function tttRestart() {
   playSound('click');
   if (tttMode === 'cpu') {
@@ -2427,56 +2715,133 @@ function tttRestart() {
     document.getElementById('ttt-status').textContent = `${whose} (${tttMyTurn ? tttMySymbol : tttOpponentSymbol})`;
   }
 }
-
+ 
 // ============================================================
-// IPL 2026 QUIZ — 40 questions, 10 random each round
+// CRICKET QUIZ — big categorized question bank + no-repeat engine
 // ============================================================
-const ALL_QUIZ_QUESTIONS = [
+// category: ipl2026 | iplrecords | teamsformats | worldcup | legends | rules
+const CRICKET_QUESTIONS = [
   // --- IPL 2026 CURRENT SEASON ---
-  { q: "Who is the leading run-scorer in IPL 2026 so far?", opts: ["Rohit Sharma", "Virat Kohli", "Sanju Samson", "KL Rahul"], ans: 1 },
-  { q: "Who scored the highest individual innings in IPL 2026 — 152* off 67 balls?", opts: ["Virat Kohli", "Sanju Samson", "KL Rahul", "Rohit Sharma"], ans: 2 },
-  { q: "Which 15-year-old became the youngest centurion in IPL history in 2025 and starred again in 2026?", opts: ["Yashasvi Jaiswal", "Vaibhav Sooryavanshi", "Ayush Mhatre", "Tilak Varma"], ans: 1 },
-  { q: "Vaibhav Sooryavanshi plays for which IPL franchise?", opts: ["Mumbai Indians", "Chennai Super Kings", "Gujarat Titans", "Rajasthan Royals"], ans: 3 },
-  { q: "Who hit the fastest century of the IPL 2026 season so far (in 36 balls vs MI)?", opts: ["KL Rahul", "Tilak Varma", "Vaibhav Sooryavanshi", "Sanju Samson"], ans: 2 },
-  { q: "Which player scored two centuries in IPL 2026 — the only batter to do so this season?", opts: ["Virat Kohli", "KL Rahul", "Sanju Samson", "Abhishek Sharma"], ans: 2 },
-  { q: "Sanju Samson represents which team in IPL 2026?", opts: ["Rajasthan Royals", "Chennai Super Kings", "Kolkata Knight Riders", "Sunrisers Hyderabad"], ans: 1 },
-  { q: "Who leads the IPL 2026 Purple Cap (most wickets) with 17 wickets from 10 matches?", opts: ["Jasprit Bumrah", "Anshul Kamboj", "Bhuvneshwar Kumar", "Josh Hazlewood"], ans: 2 },
-  { q: "Anshul Kamboj, who also has 17 wickets in IPL 2026, plays for which team?", opts: ["RCB", "MI", "CSK", "GT"], ans: 2 },
-  { q: "Who bowled the best figures in IPL 2026 with 5/23 against KKR?", opts: ["Bhuvneshwar Kumar", "Mohsin Khan", "Jofra Archer", "Prasidh Krishna"], ans: 1 },
-  { q: "Vaibhav Sooryavanshi has scored approximately how many sixes in IPL 2026 alone?", opts: ["18", "25", "37", "45"], ans: 2 },
-  { q: "Which duo — Hazlewood and Bhuvneshwar — bowled out Delhi Capitals for just 75 runs in IPL 2026?", opts: ["Mumbai Indians", "Punjab Kings", "Royal Challengers Bengaluru", "Kolkata Knight Riders"], ans: 2 },
-  { q: "Tilak Varma's fastest century in IPL 2026 came off how many balls?", opts: ["38", "42", "45", "52"], ans: 2 },
-  { q: "Who scored 123* off 52 balls for MI against Gujarat Titans in IPL 2026?", opts: ["Rohit Sharma", "Tilak Varma", "Hardik Pandya", "Ryan Rickelton"], ans: 3 },
-  { q: "Which team has scored the most centuries (3) in IPL 2026?", opts: ["Chennai Super Kings", "Rajasthan Royals", "Mumbai Indians", "RCB"], ans: 2 },
-  { q: "Which bowler is leading the most dot balls in IPL 2026 among seamers?", opts: ["Jasprit Bumrah", "Bhuvneshwar Kumar", "Anshul Kamboj", "Josh Hazlewood"], ans: 2 },
-  { q: "KL Rahul scored 152* in IPL 2026 playing for which team?", opts: ["Lucknow Super Giants", "Kolkata Knight Riders", "Delhi Capitals", "Punjab Kings"], ans: 2 },
-  { q: "Sai Sudharsan scored a century in IPL 2026 for which team?", opts: ["Chennai Super Kings", "Sunrisers Hyderabad", "Gujarat Titans", "Rajasthan Royals"], ans: 2 },
-  { q: "Which team chased down 265 — the highest successful run chase in IPL history — in 2026?", opts: ["Mumbai Indians", "Punjab Kings", "RCB", "Delhi Capitals"], ans: 1 },
-  { q: "Lucknow Super Giants are leading which bowling stat in IPL 2026?", opts: ["Most wickets", "Dot-ball control", "Most maidens", "Best economy"], ans: 1 },
+  { cat:"ipl2026", diff:"easy", q: "Who is the leading run-scorer in IPL 2026 so far?", opts: ["Rohit Sharma", "Virat Kohli", "Sanju Samson", "KL Rahul"], ans: 1 },
+  { cat:"ipl2026", diff:"hard", q: "Who scored the highest individual innings in IPL 2026 — 152* off 67 balls?", opts: ["Virat Kohli", "Sanju Samson", "KL Rahul", "Rohit Sharma"], ans: 2 },
+  { cat:"ipl2026", diff:"medium", q: "Which 15-year-old became the youngest centurion in IPL history in 2025 and starred again in 2026?", opts: ["Yashasvi Jaiswal", "Vaibhav Sooryavanshi", "Ayush Mhatre", "Tilak Varma"], ans: 1 },
+  { cat:"ipl2026", diff:"easy", q: "Vaibhav Sooryavanshi plays for which IPL franchise?", opts: ["Mumbai Indians", "Chennai Super Kings", "Gujarat Titans", "Rajasthan Royals"], ans: 3 },
+  { cat:"ipl2026", diff:"hard", q: "Who hit the fastest century of the IPL 2026 season so far (in 36 balls vs MI)?", opts: ["KL Rahul", "Tilak Varma", "Vaibhav Sooryavanshi", "Sanju Samson"], ans: 2 },
+  { cat:"ipl2026", diff:"medium", q: "Which player scored two centuries in IPL 2026 — the only batter to do so this season?", opts: ["Virat Kohli", "KL Rahul", "Sanju Samson", "Abhishek Sharma"], ans: 2 },
+  { cat:"ipl2026", diff:"easy", q: "Sanju Samson represents which team in IPL 2026?", opts: ["Rajasthan Royals", "Chennai Super Kings", "Kolkata Knight Riders", "Sunrisers Hyderabad"], ans: 1 },
+  { cat:"ipl2026", diff:"medium", q: "Who leads the IPL 2026 Purple Cap (most wickets) with 17 wickets from 10 matches?", opts: ["Jasprit Bumrah", "Anshul Kamboj", "Bhuvneshwar Kumar", "Josh Hazlewood"], ans: 2 },
+  { cat:"ipl2026", diff:"easy", q: "Anshul Kamboj, who also has 17 wickets in IPL 2026, plays for which team?", opts: ["RCB", "MI", "CSK", "GT"], ans: 2 },
+  { cat:"ipl2026", diff:"hard", q: "Who bowled the best figures in IPL 2026 with 5/23 against KKR?", opts: ["Bhuvneshwar Kumar", "Mohsin Khan", "Jofra Archer", "Prasidh Krishna"], ans: 1 },
+  { cat:"ipl2026", diff:"hard", q: "Vaibhav Sooryavanshi has scored approximately how many sixes in IPL 2026 alone?", opts: ["18", "25", "37", "45"], ans: 2 },
+  { cat:"ipl2026", diff:"hard", q: "Which team was bowled out for just 75 runs by Hazlewood and Bhuvneshwar in IPL 2026?", opts: ["Mumbai Indians", "Punjab Kings", "Royal Challengers Bengaluru", "Kolkata Knight Riders"], ans: 2 },
+  { cat:"ipl2026", diff:"hard", q: "Tilak Varma's fastest century in IPL 2026 came off how many balls?", opts: ["38", "42", "45", "52"], ans: 2 },
+  { cat:"ipl2026", diff:"hard", q: "Who scored 123* off 52 balls for MI against Gujarat Titans in IPL 2026?", opts: ["Rohit Sharma", "Tilak Varma", "Hardik Pandya", "Ryan Rickelton"], ans: 3 },
+  { cat:"ipl2026", diff:"medium", q: "Which team has scored the most centuries (3) in IPL 2026?", opts: ["Chennai Super Kings", "Rajasthan Royals", "Mumbai Indians", "RCB"], ans: 2 },
+  { cat:"ipl2026", diff:"hard", q: "Which bowler is leading the most dot balls in IPL 2026 among seamers?", opts: ["Jasprit Bumrah", "Bhuvneshwar Kumar", "Anshul Kamboj", "Josh Hazlewood"], ans: 2 },
+  { cat:"ipl2026", diff:"easy", q: "KL Rahul scored 152* in IPL 2026 playing for which team?", opts: ["Lucknow Super Giants", "Kolkata Knight Riders", "Delhi Capitals", "Punjab Kings"], ans: 2 },
+  { cat:"ipl2026", diff:"easy", q: "Sai Sudharsan scored a century in IPL 2026 for which team?", opts: ["Chennai Super Kings", "Sunrisers Hyderabad", "Gujarat Titans", "Rajasthan Royals"], ans: 2 },
+  { cat:"ipl2026", diff:"hard", q: "Which team chased down 265 — the highest successful run chase in IPL history — in 2026?", opts: ["Mumbai Indians", "Punjab Kings", "RCB", "Delhi Capitals"], ans: 1 },
+  { cat:"ipl2026", diff:"medium", q: "Lucknow Super Giants are leading which bowling stat in IPL 2026?", opts: ["Most wickets", "Dot-ball control", "Most maidens", "Best economy"], ans: 1 },
+  { cat:"ipl2026", diff:"hard", q: "Which team did Vaibhav Sooryavanshi score his record 103 off 37 balls against in IPL 2026?", opts: ["Gujarat Titans", "Mumbai Indians", "Chennai Super Kings", "Sunrisers Hyderabad"], ans: 3 },
+  { cat:"ipl2026", diff:"hard", q: "What milestone did Vaibhav Sooryavanshi become the youngest player to reach at 15 years and 29 days?", opts: ["500 T20 runs", "1,000 T20 runs", "50 T20 sixes", "1,000 IPL balls faced"], ans: 1 },
+  { cat:"ipl2026", diff:"hard", q: "Mohsin Khan's best bowling figures of 5/23 in IPL 2026 came against which team?", opts: ["Mumbai Indians", "Chennai Super Kings", "Kolkata Knight Riders", "Delhi Capitals"], ans: 2 },
   // --- ALL-TIME IPL RECORDS ---
-  { q: "Who is the all-time highest run-scorer in IPL history?", opts: ["Rohit Sharma", "David Warner", "Virat Kohli", "Suresh Raina"], ans: 2 },
-  { q: "Virat Kohli has scored how many IPL centuries — the most by any player ever?", opts: ["5", "6", "7", "8"], ans: 3 },
-  { q: "Who holds the record for most wickets in IPL history (205+)?", opts: ["Lasith Malinga", "Dwayne Bravo", "Amit Mishra", "Yuzvendra Chahal"], ans: 3 },
-  { q: "What is the highest team total in IPL history — 287/3 scored by SRH in 2024?", opts: ["267/3", "277/3", "287/3", "295/4"], ans: 2 },
-  { q: "Which teams have won the most IPL titles — 5 each?", opts: ["MI & KKR", "MI & CSK", "CSK & RCB", "MI & RCB"], ans: 1 },
-  { q: "Who scored the first-ever century in IPL history in the inaugural match?", opts: ["Sachin Tendulkar", "Brendon McCullum", "Adam Gilchrist", "Virender Sehwag"], ans: 1 },
-  { q: "Chris Gayle's 30-ball century in IPL is the fastest ever. Who did he score it against?", opts: ["MI", "RCB", "PBKS", "PWI"], ans: 3 },
-  { q: "Which bowler held the IPL record for most wickets before Yuzvendra Chahal?", opts: ["Amit Mishra", "Dwayne Bravo", "Lasith Malinga", "Harbhajan Singh"], ans: 2 },
-  { q: "Dwayne Bravo and Harshal Patel share the record for most wickets in a single IPL season — how many?", opts: ["28", "30", "32", "35"], ans: 2 },
-  { q: "Which stadium hosted the first-ever IPL match in 2008?", opts: ["Wankhede Stadium", "Eden Gardens", "Chinnaswamy Stadium", "DY Patil Stadium"], ans: 1 },
+  { cat:"iplrecords", diff:"easy", q: "Who is the all-time highest run-scorer in IPL history?", opts: ["Rohit Sharma", "David Warner", "Virat Kohli", "Suresh Raina"], ans: 2 },
+  { cat:"iplrecords", diff:"medium", q: "Virat Kohli has scored how many IPL centuries — the most by any player ever?", opts: ["5", "6", "7", "8"], ans: 3 },
+  { cat:"iplrecords", diff:"medium", q: "Who holds the record for most wickets in IPL history (205+)?", opts: ["Lasith Malinga", "Dwayne Bravo", "Amit Mishra", "Yuzvendra Chahal"], ans: 3 },
+  { cat:"iplrecords", diff:"hard", q: "What is the highest team total in IPL history — 287/3 scored by SRH in 2024?", opts: ["267/3", "277/3", "287/3", "295/4"], ans: 2 },
+  { cat:"iplrecords", diff:"medium", q: "Which teams have won the most IPL titles — 5 each?", opts: ["MI & KKR", "MI & CSK", "CSK & RCB", "MI & RCB"], ans: 1 },
+  { cat:"iplrecords", diff:"hard", q: "Who scored the first-ever century in IPL history in the inaugural match?", opts: ["Sachin Tendulkar", "Brendon McCullum", "Adam Gilchrist", "Virender Sehwag"], ans: 1 },
+  { cat:"iplrecords", diff:"hard", q: "Chris Gayle's 30-ball century in IPL is the fastest ever. Who did he score it against?", opts: ["MI", "RCB", "PBKS", "PWI"], ans: 3 },
+  { cat:"iplrecords", diff:"hard", q: "Which bowler held the IPL record for most wickets before Yuzvendra Chahal?", opts: ["Amit Mishra", "Dwayne Bravo", "Lasith Malinga", "Harbhajan Singh"], ans: 2 },
+  { cat:"iplrecords", diff:"hard", q: "Dwayne Bravo and Harshal Patel share the record for most wickets in a single IPL season — how many?", opts: ["28", "30", "32", "35"], ans: 2 },
+  { cat:"iplrecords", diff:"medium", q: "Which stadium hosted the first-ever IPL match in 2008?", opts: ["Wankhede Stadium", "Eden Gardens", "Chinnaswamy Stadium", "DY Patil Stadium"], ans: 1 },
+  { cat:"iplrecords", diff:"hard", q: "Who has taken the most catches in IPL history among fielders (not wicketkeepers)?", opts: ["Suresh Raina", "Rohit Sharma", "Kieron Pollard", "AB de Villiers"], ans: 0 },
+  { cat:"iplrecords", diff:"easy", q: "Which player has hit the most sixes in IPL history?", opts: ["Chris Gayle", "AB de Villiers", "Virat Kohli", "Rohit Sharma"], ans: 0 },
+  { cat:"iplrecords", diff:"medium", q: "Who holds the record for most fours in IPL history?", opts: ["Shikhar Dhawan", "Virat Kohli", "David Warner", "Suresh Raina"], ans: 1 },
+  { cat:"iplrecords", diff:"hard", q: "What is the lowest total ever defended successfully in an IPL match (approx.)?", opts: ["68", "79", "92", "101"], ans: 0 },
+  { cat:"iplrecords", diff:"hard", q: "Who was the first player to be picked for ₹15+ crore in an IPL auction?", opts: ["Pat Cummins", "Mitchell Starc", "Sam Curran", "Cameron Green"], ans: 1 },
   // --- TEAMS & FORMATS ---
-  { q: "How many teams currently compete in the IPL?", opts: ["8", "9", "10", "12"], ans: 2 },
-  { q: "What does 'Impact Player' rule allow in the IPL?", opts: ["Extra over", "Substitute a player mid-match", "Two free hits per over", "Bat twice in an innings"], ans: 1 },
-  { q: "How many overseas players can play in the IPL playing XI?", opts: ["3", "4", "5", "6"], ans: 1 },
-  { q: "Gujarat Titans have the highest win percentage in IPL history — approximately how much?", opts: ["52%", "57%", "62%", "68%"], ans: 2 },
-  { q: "Which team did NOT exist when the IPL started in 2008?", opts: ["Rajasthan Royals", "Gujarat Titans", "Mumbai Indians", "Chennai Super Kings"], ans: 1 },
-  { q: "The Orange Cap in IPL is awarded to the:", opts: ["Best bowler of the season", "Top fielder of the season", "Top run-scorer of the season", "Most sixes hit in the season"], ans: 2 },
-  { q: "What is the Purple Cap awarded for in the IPL?", opts: ["Most catches", "Most dot balls", "Most wickets in the season", "Best bowling economy"], ans: 2 },
-  { q: "Which team did Vaibhav Sooryavanshi score his record 103 off 37 balls against in IPL 2026?", opts: ["Gujarat Titans", "Mumbai Indians", "Chennai Super Kings", "Sunrisers Hyderabad"], ans: 3 },
-  { q: "What milestone did Vaibhav Sooryavanshi become the youngest player to reach at 15 years and 29 days?", opts: ["500 T20 runs", "1,000 T20 runs", "50 T20 sixes", "1,000 IPL balls faced"], ans: 1 },
-  { q: "Mohsin Khan's best bowling figures of 5/23 in IPL 2026 came against which team?", opts: ["Mumbai Indians", "Chennai Super Kings", "Kolkata Knight Riders", "Delhi Capitals"], ans: 2 },
+  { cat:"teamsformats", diff:"easy", q: "How many teams currently compete in the IPL?", opts: ["8", "9", "10", "12"], ans: 2 },
+  { cat:"teamsformats", diff:"easy", q: "What does the 'Impact Player' rule allow in the IPL?", opts: ["Extra over", "Substitute a player mid-match", "Two free hits per over", "Bat twice in an innings"], ans: 1 },
+  { cat:"teamsformats", diff:"easy", q: "How many overseas players can play in the IPL playing XI?", opts: ["3", "4", "5", "6"], ans: 1 },
+  { cat:"teamsformats", diff:"hard", q: "Gujarat Titans have the highest win percentage in IPL history — approximately how much?", opts: ["52%", "57%", "62%", "68%"], ans: 2 },
+  { cat:"teamsformats", diff:"easy", q: "Which team did NOT exist when the IPL started in 2008?", opts: ["Rajasthan Royals", "Gujarat Titans", "Mumbai Indians", "Chennai Super Kings"], ans: 1 },
+  { cat:"teamsformats", diff:"easy", q: "The Orange Cap in IPL is awarded to the:", opts: ["Best bowler of the season", "Top fielder of the season", "Top run-scorer of the season", "Most sixes hit in the season"], ans: 2 },
+  { cat:"teamsformats", diff:"easy", q: "What is the Purple Cap awarded for in the IPL?", opts: ["Most catches", "Most dot balls", "Most wickets in the season", "Best bowling economy"], ans: 2 },
+  { cat:"teamsformats", diff:"easy", q: "How many overs are bowled per side in a T20 match?", opts: ["15", "20", "25", "50"], ans: 1 },
+  { cat:"teamsformats", diff:"easy", q: "What is the term for the play-off stage decider match in IPL called?", opts: ["Grand Final", "Championship Match", "Final", "Title Clash"], ans: 2 },
+  { cat:"teamsformats", diff:"easy", q: "Which city's team is called the 'Knight Riders'?", opts: ["Mumbai", "Kolkata", "Chennai", "Delhi"], ans: 1 },
+  // --- ICC WORLD CUPS ---
+  { cat:"worldcup", diff:"medium", q: "Which country won the first Cricket World Cup in 1975?", opts: ["Australia", "England", "West Indies", "India"], ans: 2 },
+  { cat:"worldcup", diff:"easy", q: "India won the ODI World Cup in 2011 and which other year?", opts: ["1975", "1983", "1996", "2003"], ans: 1 },
+  { cat:"worldcup", diff:"easy", q: "Who was the captain of India's 2011 World Cup winning team?", opts: ["Virat Kohli", "Sourav Ganguly", "MS Dhoni", "Rahul Dravid"], ans: 2 },
+  { cat:"worldcup", diff:"medium", q: "Which team won the inaugural T20 World Cup in 2007?", opts: ["Pakistan", "India", "Australia", "South Africa"], ans: 1 },
+  { cat:"worldcup", diff:"medium", q: "Australia has won the most ODI Cricket World Cups. How many titles do they have?", opts: ["4", "5", "6", "7"], ans: 2 },
+  { cat:"worldcup", diff:"medium", q: "Which stadium hosted the 2023 ODI World Cup final?", opts: ["Eden Gardens", "Wankhede Stadium", "Narendra Modi Stadium", "M. Chinnaswamy Stadium"], ans: 2 },
+  { cat:"worldcup", diff:"easy", q: "Who won the 2023 ODI Cricket World Cup, defeating India in the final?", opts: ["England", "Australia", "New Zealand", "South Africa"], ans: 1 },
+  { cat:"worldcup", diff:"easy", q: "Which country hosted the 2022 T20 World Cup?", opts: ["India", "UAE", "Australia", "England"], ans: 2 },
+  { cat:"worldcup", diff:"easy", q: "India won the T20 World Cup in 2024, defeating which team in the final?", opts: ["Australia", "England", "South Africa", "Pakistan"], ans: 2 },
+  { cat:"worldcup", diff:"hard", q: "Who is the leading run-scorer in Cricket World Cup history?", opts: ["Ricky Ponting", "Sachin Tendulkar", "Kumar Sangakkara", "Virat Kohli"], ans: 1 },
+  { cat:"worldcup", diff:"hard", q: "Which bowler has taken the most wickets in ODI World Cup history?", opts: ["Glenn McGrath", "Muttiah Muralitharan", "Wasim Akram", "Lasith Malinga"], ans: 0 },
+  { cat:"worldcup", diff:"medium", q: "The 1983 World Cup final, India's first title, was played at which iconic ground?", opts: ["Eden Gardens", "Lord's", "The Oval", "Old Trafford"], ans: 1 },
+  // --- ALL-TIME RECORDS ---
+  { cat:"legends", diff:"medium", q: "Who holds the record for the highest individual score in ODI cricket?", opts: ["Virender Sehwag", "Rohit Sharma", "Chris Gayle", "Martin Guptill"], ans: 1 },
+  { cat:"legends", diff:"hard", q: "Who is the only bowler to take a hat-trick in a World Cup final?", opts: ["Lasith Malinga", "Mitchell Starc", "James Faulkner", "Shane Warne"], ans: 0 },
+  { cat:"legends", diff:"easy", q: "Who is known as the 'God of Cricket'?", opts: ["Virat Kohli", "Sachin Tendulkar", "Ricky Ponting", "Brian Lara"], ans: 1 },
+  { cat:"legends", diff:"medium", q: "Which bowler is nicknamed the 'Sultan of Swing'?", opts: ["Wasim Akram", "Zaheer Khan", "James Anderson", "Dale Steyn"], ans: 0 },
+  { cat:"legends", diff:"medium", q: "Who holds the record for the highest individual score in Test cricket (400*)?", opts: ["Sachin Tendulkar", "Brian Lara", "Matthew Hayden", "Don Bradman"], ans: 1 },
+  { cat:"legends", diff:"hard", q: "Which batter has the highest career Test batting average of all time?", opts: ["Sachin Tendulkar", "Don Bradman", "Steve Smith", "Brian Lara"], ans: 1 },
+  { cat:"legends", diff:"medium", q: "Who is the only bowler to take 800 Test wickets?", opts: ["Shane Warne", "James Anderson", "Muttiah Muralitharan", "Anil Kumble"], ans: 2 },
+  { cat:"legends", diff:"easy", q: "Sachin Tendulkar is the only player to score how many international centuries?", opts: ["90", "100", "110", "120"], ans: 1 },
+  { cat:"legends", diff:"hard", q: "Which Indian bowler took all 10 wickets in a Test innings?", opts: ["Kapil Dev", "Anil Kumble", "Harbhajan Singh", "Bishan Bedi"], ans: 1 },
+  { cat:"legends", diff:"hard", q: "Who captained the West Indies during their dominant era in the 1970s-80s?", opts: ["Viv Richards", "Clive Lloyd", "Gary Sobers", "Brian Lara"], ans: 1 },
+  { cat:"legends", diff:"easy", q: "Which all-rounder is considered one of the greatest of all time, captaining India to the 1983 World Cup?", opts: ["Ravi Shastri", "Kapil Dev", "Sunil Gavaskar", "Mohinder Amarnath"], ans: 1 },
+  { cat:"legends", diff:"hard", q: "Who is the fastest bowler to reach 500 Test wickets?", opts: ["Muttiah Muralitharan", "Shane Warne", "Dennis Lillee", "Richard Hadlee"], ans: 0 },
+  // --- RULES & TRIVIA ---
+  { cat:"rules", diff:"easy", q: "How many players are there in a cricket team on the field?", opts: ["9", "10", "11", "12"], ans: 2 },
+  { cat:"rules", diff:"easy", q: "What is it called when a bowler takes 3 wickets in 3 consecutive balls?", opts: ["Triple strike", "Hat-trick", "Golden over", "Perfect over"], ans: 1 },
+  { cat:"rules", diff:"easy", q: "What does 'LBW' stand for in cricket?", opts: ["Leg Before Wicket", "Last Ball Wins", "Long Bowl Warning", "Left Batter Warning"], ans: 0 },
+  { cat:"rules", diff:"easy", q: "How many balls are there in one over?", opts: ["4", "5", "6", "8"], ans: 2 },
+  { cat:"rules", diff:"easy", q: "What is the term for a batter scoring 100 runs in an innings?", opts: ["Half-century", "Century", "Double", "Ton-up"], ans: 1 },
+  { cat:"rules", diff:"easy", q: "What is a 'duck' in cricket?", opts: ["A batter dismissed for 0 runs", "A no-ball", "A dropped catch", "An overthrow"], ans: 0 },
+  { cat:"rules", diff:"medium", q: "What is the maximum number of overs a single bowler can bowl in a T20 innings?", opts: ["2", "3", "4", "5"], ans: 2 },
+  { cat:"rules", diff:"easy", q: "What does 'DRS' stand for in modern cricket?", opts: ["Direct Run System", "Decision Review System", "Delivery Rate Standard", "Dismissal Review Series"], ans: 1 },
+  { cat:"rules", diff:"medium", q: "What is it called when a batter is out without facing a ball, run out at the non-striker's end?", opts: ["Mankad", "Stumped", "Hit wicket", "Timed out"], ans: 0 },
+  { cat:"rules", diff:"easy", q: "In cricket scoring, what does 'not out' next to a score mean (e.g. 74*)?", opts: ["The batter retired hurt", "The batter was dismissed for 74", "The batter remained unbeaten at 74", "The innings was declared"], ans: 2 },
+ 
+  // --- EXTRA HARD & DEEP-CUT TRIVIA ---
+  { cat:"iplrecords", diff:"hard", q: "Which batter recorded the fastest half-century in IPL history, off just 14 balls, in 2018?", opts: ["Yusuf Pathan", "KL Rahul", "Chris Gayle", "Sunil Narine"], ans: 1 },
+  { cat:"legends", diff:"hard", q: "Kapil Dev's famous unbeaten 175 in the 1983 World Cup — not captured on camera — came against which team?", opts: ["Australia", "Zimbabwe", "West Indies", "England"], ans: 1 },
+  { cat:"legends", diff:"hard", q: "Who ran out Inzamam-ul-Haq with a spectacular diving direct hit in the 1992 World Cup?", opts: ["Jonty Rhodes", "Allan Donald", "Kepler Wessels", "Hansie Cronje"], ans: 0 },
+  { cat:"legends", diff:"hard", q: "In cricket's infamous 1981 'underarm bowling' incident, which bowler rolled the ball along the ground to stop a six?", opts: ["Trevor Chappell", "Dennis Lillee", "Jeff Thomson", "Greg Chappell"], ans: 0 },
+  { cat:"legends", diff:"hard", q: "Who became the first batter to score a double century in ODI cricket, hitting 200* against South Africa in 2010?", opts: ["Virender Sehwag", "Sachin Tendulkar", "Rohit Sharma", "Chris Gayle"], ans: 1 },
+  { cat:"legends", diff:"hard", q: "Who scored cricket's first-ever Test triple century, making 325 against the West Indies in 1930?", opts: ["Wally Hammond", "Andy Sandham", "Don Bradman", "Herbert Sutcliffe"], ans: 1 },
+  { cat:"worldcup", diff:"hard", q: "Which country won the first-ever Women's Cricket World Cup in 1973, two years before the men's edition began?", opts: ["Australia", "England", "New Zealand", "India"], ans: 1 },
+  { cat:"iplrecords", diff:"hard", q: "Amit Mishra bowled IPL's first-ever hat-trick in the 2008 season, playing for which franchise?", opts: ["Rajasthan Royals", "Delhi Daredevils", "Kings XI Punjab", "Chennai Super Kings"], ans: 1 },
+  { cat:"rules", diff:"medium", q: "What is the term for an illegal delivery bowled above waist height on the full?", opts: ["Beamer", "Yorker", "Bouncer", "Full toss"], ans: 0 },
+  { cat:"rules", diff:"medium", q: "In cricket, what is a 'golden duck'?", opts: ["Dismissed for 0 off the very first ball faced", "Scoring exactly 100 not out", "A wicket taken off the first ball of a match", "A team all out for 0 runs"], ans: 0 },
+  { cat:"teamsformats", diff:"medium", q: "Which two IPL teams were suspended for two seasons (2016–17) over a spot-fixing scandal?", opts: ["Delhi Daredevils & Kings XI Punjab", "Chennai Super Kings & Rajasthan Royals", "Mumbai Indians & Kolkata Knight Riders", "Sunrisers Hyderabad & Deccan Chargers"], ans: 1 },
+  { cat:"iplrecords", diff:"hard", q: "Deccan Chargers, IPL champions in 2009, were later dissolved and replaced by which current franchise?", opts: ["Gujarat Titans", "Lucknow Super Giants", "Sunrisers Hyderabad", "Rising Pune Supergiant"], ans: 2 },
+  { cat:"worldcup", diff:"medium", q: "Which team won the very first Women's T20 World Cup in 2009?", opts: ["Australia", "England", "New Zealand", "India"], ans: 1 },
+  { cat:"legends", diff:"medium", q: "Which Indian spinner is nicknamed the 'Turbanator'?", opts: ["Bishan Bedi", "Harbhajan Singh", "Anil Kumble", "Ravichandran Ashwin"], ans: 1 },
+  { cat:"legends", diff:"medium", q: "Which batter is known by the nickname 'The Wall' for his rock-solid defensive technique?", opts: ["Sunil Gavaskar", "VVS Laxman", "Rahul Dravid", "Cheteshwar Pujara"], ans: 2 },
+  { cat:"rules", diff:"medium", q: "What does it mean when an umpire raises both arms straight up above the head?", opts: ["Six runs", "Four runs", "No-ball", "Wide"], ans: 0 },
+  { cat:"iplrecords", diff:"hard", q: "Rohit Sharma and MS Dhoni share the record for most IPL titles won as captain, with 5 each. True or false?", opts: ["True", "False — Dhoni has more", "False — Rohit has more", "False — neither has 5"], ans: 0 },
+  { cat:"legends", diff:"hard", q: "Which English fast bowler was the first in history to take 300 Test wickets, back in 1964?", opts: ["Dennis Lillee", "Fred Trueman", "Richard Hadlee", "Ian Botham"], ans: 1 },
+  { cat:"legends", diff:"medium", q: "Which South African batter is nicknamed 'Mr. 360' for his ability to hit shots all around the ground?", opts: ["Faf du Plessis", "Hashim Amla", "AB de Villiers", "Quinton de Kock"], ans: 2 },
+  { cat:"rules", diff:"medium", q: "What is the fielding position directly behind the wicketkeeper (rarely used today) called?", opts: ["Slip", "Gully", "Fine leg", "Long stop"], ans: 3 },
+  { cat:"iplrecords", diff:"medium", q: "Brendon McCullum smashed an unbeaten 158 in the very first-ever IPL match back in 2008 — for which team?", opts: ["Chennai Super Kings", "Kolkata Knight Riders", "Mumbai Indians", "Royal Challengers Bangalore"], ans: 1 },
+  { cat:"worldcup", diff:"hard", q: "Who became the first player to score a double century in ODI World Cup history, hitting 237* against Ireland in 2015?", opts: ["Rohit Sharma", "Chris Gayle", "David Warner", "Martin Guptill"], ans: 1 },
+  { cat:"teamsformats", diff:"easy", q: "Which IPL team is owned by Reliance Industries (the Ambani family)?", opts: ["Chennai Super Kings", "Mumbai Indians", "Kolkata Knight Riders", "Delhi Capitals"], ans: 1 },
+  { cat:"rules", diff:"easy", q: "How many runs are awarded for a shot that clears the boundary rope without bouncing?", opts: ["4", "5", "6", "3"], ans: 2 },
+  { cat:"legends", diff:"hard", q: "Which Australian bowler took a hat-trick on debut in Test cricket, against England in the 1994-95 Ashes?", opts: ["Glenn McGrath", "Damien Fleming", "Shane Warne", "Craig McDermott"], ans: 1 },
+ 
 ];
-
+ 
+// Backward-compatible alias in case any other code still references the old name
+const ALL_QUIZ_QUESTIONS = CRICKET_QUESTIONS;
+ 
 // Fisher-Yates shuffle
 function shuffleArray(arr) {
   const a = [...arr];
@@ -2486,29 +2851,67 @@ function shuffleArray(arr) {
   }
   return a;
 }
-
+ 
+// ---- NO-REPEAT ENGINE ("shuffle bag") ----
+// Hands out questions in a shuffled order and only repeats a question
+// after every other question in the bank has been used once. Progress
+// is saved in localStorage so it survives refreshes and new sessions.
+const QUIZ_BAG_KEY = 'mgz_cricket_quiz_bag';
+ 
+function loadQuizBag(difficulty) {
+  try {
+    const raw = localStorage.getItem(QUIZ_BAG_KEY + ':' + difficulty);
+    const bag = raw ? JSON.parse(raw) : [];
+    if (!Array.isArray(bag)) return [];
+    return bag;
+  } catch (e) { return []; }
+}
+ 
+function saveQuizBag(difficulty, bag) {
+  localStorage.setItem(QUIZ_BAG_KEY + ':' + difficulty, JSON.stringify(bag));
+}
+ 
+// difficulty: 'easy' | 'medium' | 'hard' | 'mixed'
+function getNextCricketQuestions(count, difficulty = 'mixed') {
+  const pool = difficulty === 'mixed'
+    ? CRICKET_QUESTIONS
+    : CRICKET_QUESTIONS.filter(q => q.diff === difficulty);
+ 
+  const poolIds = pool.map((_, i) => i); // indices within the filtered pool
+  let bag = loadQuizBag(difficulty).filter(i => i < pool.length);
+ 
+  const chosen = [];
+  while (chosen.length < count) {
+    if (bag.length === 0) bag = shuffleArray(poolIds);
+    chosen.push(bag.pop());
+  }
+  saveQuizBag(difficulty, bag);
+  return chosen.map(i => pool[i]);
+}
+ 
 let quizQuestions = [], quizIndex = 0, quizScore = 0, quizAnswered = false;
 let quizMode = null; // 'solo' | 'host' | 'join'
+let quizDifficulty = 'mixed'; // 'easy' | 'medium' | 'hard' | 'mixed'
 let quizPeer = null, quizConn = null, quizRoomCode = '';
 let qbMyScore = 0, qbOppScore = 0, qbOppName = 'Opponent';
 let qbOppAnswer = null, qbMyAnswer = null, qbOppAnswerTime = null;
 let quizTimerInterval = null, quizTimeLeft = 10;
 const QUIZ_TIME = 10;    // seconds per question
 const QUIZ_TOTAL = 10;   // questions per round
-
+ 
 // ---- SCORING: base pts + speed bonus ----
 function calcPoints(timeLeft, correct) {
   if (!correct) return 0;
   // Base 100 + up to 50 speed bonus (10s = 0 bonus, 0s = 50 bonus)
   return 100 + Math.round((timeLeft / QUIZ_TIME) * 50);
 }
-
+ 
 function initQuiz() {
   quizMode = null;
   quizPeer = null; quizConn = null;
   showQuizModeSelect();
 }
-
+ 
 function showQuizModeSelect() {
   document.getElementById('quiz-mode-select').style.display = 'block';
   document.getElementById('quiz-lobby').style.display = 'none';
@@ -2526,7 +2929,14 @@ function showQuizModeSelect() {
   document.getElementById('quiz-join-panel').style.display = 'none';
   clearInterval(quizTimerInterval);
 }
-
+ 
+function quizSetDifficulty(diff, btn) {
+  playSound('click');
+  quizDifficulty = diff;
+  document.querySelectorAll('#quiz-diff-select .wam-diff-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+ 
 function quizSetMode(mode) {
   playSound('click');
   quizMode = mode;
@@ -2539,10 +2949,10 @@ function quizSetMode(mode) {
     document.getElementById('quiz-join-panel').style.display = 'block';
   }
 }
-
+ 
 // ========== SOLO QUIZ ==========
 function startSoloQuiz() {
-  quizQuestions = shuffleArray(ALL_QUIZ_QUESTIONS).slice(0, QUIZ_TOTAL);
+  quizQuestions = getNextCricketQuestions(QUIZ_TOTAL, quizDifficulty);
   quizIndex = 0; quizScore = 0; quizAnswered = false;
   document.getElementById('quiz-mode-select').style.display = 'none';
   document.getElementById('quiz-solo-meta').style.display = 'block';
@@ -2551,7 +2961,7 @@ function startSoloQuiz() {
   document.getElementById('quiz-options').style.display = 'grid';
   renderSoloQuestion();
 }
-
+ 
 function renderSoloQuestion() {
   quizAnswered = false;
   const q = quizQuestions[quizIndex];
@@ -2566,7 +2976,7 @@ function renderSoloQuestion() {
     if (!quizAnswered) soloAnswer(-1); // time up
   });
 }
-
+ 
 function soloAnswer(idx) {
   if (quizAnswered) return;
   quizAnswered = true;
@@ -2588,14 +2998,14 @@ function soloAnswer(idx) {
   }
   document.getElementById('btn-next').classList.add('show');
 }
-
+ 
 function quizNext() {
   playSound('click');
   quizIndex++;
   if (quizIndex >= QUIZ_TOTAL) showSoloResult();
   else renderSoloQuestion();
 }
-
+ 
 function showSoloResult() {
   document.getElementById('quiz-solo-meta').style.display = 'none';
   document.getElementById('quiz-timer-wrap').style.display = 'none';
@@ -2614,21 +3024,21 @@ function showSoloResult() {
   else                  { emoji='😅'; msg='Keep practicing! Speed + accuracy = big score!'; }
   document.getElementById('result-emoji').textContent = emoji;
   document.getElementById('result-msg').textContent = msg;
-  saveScore('IPL 2026 Quiz', quizScore);
+  saveScore('Cricket Quiz', quizScore);
   if (pct >= 0.6) playSound('win');
 }
-
+ 
 function quizRestart() { playSound('click'); startSoloQuiz(); }
-
+ 
 // ========== QUIZ BATTLE (MULTIPLAYER) ==========
 function quizStartHost() {
   quizRoomCode = 'IPL' + Math.random().toString(36).substr(2,3).toUpperCase();
   setQuizConnStatus('🔄 Setting up battle room...', 'var(--text-dim)');
   document.getElementById('quiz-conn-status').style.display = 'block';
-
+ 
   if (quizPeer) { quizPeer.destroy(); }
   quizPeer = new Peer('mgzq-' + quizRoomCode, { debug: 0 });
-
+ 
   quizPeer.on('open', () => {
     document.getElementById('quiz-mode-select').style.display = 'none';
     document.getElementById('quiz-conn-status').style.display = 'none';
@@ -2636,18 +3046,18 @@ function quizStartHost() {
     document.getElementById('quiz-room-code-display').textContent = quizRoomCode;
     document.getElementById('quiz-lobby-status').textContent = '⏳ Waiting for opponent to join...';
   });
-
+ 
   quizPeer.on('connection', conn => {
     quizConn = conn;
     setupQuizConn(conn, 'host');
   });
-
+ 
   quizPeer.on('error', () => {
     setQuizConnStatus('❌ Error. Try again.', 'var(--neon-pink)');
     showQuizModeSelect();
   });
 }
-
+ 
 function quizJoinRoom() {
   const code = document.getElementById('quiz-room-input').value.trim().toUpperCase();
   if (code.length < 4) { alert('Enter a valid Room Code!'); return; }
@@ -2655,26 +3065,26 @@ function quizJoinRoom() {
   quizRoomCode = code;
   setQuizConnStatus('🔄 Connecting to battle room ' + code + '...', 'var(--neon-yellow)');
   document.getElementById('quiz-conn-status').style.display = 'block';
-
+ 
   if (quizPeer) { quizPeer.destroy(); }
   quizPeer = new Peer({ debug: 0 });
-
+ 
   quizPeer.on('open', () => {
     const conn = quizPeer.connect('mgzq-' + code, { reliable: true });
     quizConn = conn;
     setupQuizConn(conn, 'join');
   });
-
+ 
   quizPeer.on('error', () => {
     setQuizConnStatus('❌ Room not found! Check the code.', 'var(--neon-pink)');
   });
 }
-
+ 
 function setupQuizConn(conn, role) {
   conn.on('open', () => {
     if (role === 'host') {
       // Host picks questions and sends to joiner
-      quizQuestions = shuffleArray(ALL_QUIZ_QUESTIONS).slice(0, QUIZ_TOTAL);
+      quizQuestions = getNextCricketQuestions(QUIZ_TOTAL, quizDifficulty);
       conn.send({ type: 'QB_START', name: playerName||'Host', questions: quizQuestions });
       document.getElementById('quiz-lobby-status').textContent = '✅ Opponent joined! Starting...';
       setTimeout(() => startBattleGame('host'), 1200);
@@ -2682,7 +3092,7 @@ function setupQuizConn(conn, role) {
       setQuizConnStatus('✅ Connected! Waiting for host to start...', 'var(--neon-green)');
     }
   });
-
+ 
   conn.on('data', d => {
     if (d.type === 'QB_START') {
       quizQuestions = d.questions;
@@ -2703,18 +3113,18 @@ function setupQuizConn(conn, role) {
       clearInterval(quizTimerInterval);
     }
   });
-
+ 
   conn.on('close', () => {
     setQuizConnStatus('⚠️ Connection lost.', 'var(--neon-pink)');
     document.getElementById('quiz-conn-status').style.display = 'block';
     clearInterval(quizTimerInterval);
   });
 }
-
+ 
 function startBattleGame(role) {
   quizIndex = 0; qbMyScore = 0; qbOppScore = 0;
   quizAnswered = false; qbMyAnswer = null; qbOppAnswer = null;
-
+ 
   document.getElementById('quiz-lobby').style.display = 'none';
   document.getElementById('quiz-mode-select').style.display = 'none';
   document.getElementById('quiz-conn-status').style.display = 'none';
@@ -2723,14 +3133,14 @@ function startBattleGame(role) {
   document.getElementById('quiz-question').style.display = 'flex';
   document.getElementById('quiz-options').style.display = 'grid';
   document.getElementById('qb-answer-flash').style.display = 'block';
-
+ 
   const myName = playerName || 'You';
   document.getElementById('qb-my-name').textContent = myName;
   document.getElementById('qb-opp-name').textContent = qbOppName;
   updateBattleScores();
   renderBattleQuestion();
 }
-
+ 
 function renderBattleQuestion() {
   quizAnswered = false; qbMyAnswer = null; qbOppAnswer = null; qbOppAnswerTime = null;
   document.getElementById('qb-answer-flash').textContent = '';
@@ -2744,48 +3154,48 @@ function renderBattleQuestion() {
     if (!quizAnswered) battleAnswer(-1); // time up
   });
 }
-
+ 
 function battleAnswer(idx) {
   if (quizAnswered) return;
   quizAnswered = true;
   clearInterval(quizTimerInterval);
   qbMyAnswer = idx;
   const myTime = quizTimeLeft;
-
+ 
   // Send to opponent
   if (quizConn) quizConn.send({ type: 'QB_ANSWER', idx, timeLeft: myTime });
-
+ 
   // Disable buttons immediately
   document.querySelectorAll('.quiz-opt').forEach(b => b.disabled = true);
   document.getElementById('qb-answer-flash').textContent = '⏳ Waiting for opponent...';
   tryResolveRound();
 }
-
+ 
 function tryResolveRound() {
   // Wait until both answered (or timed out)
   if (qbMyAnswer === null || qbOppAnswer === null) return;
   resolveRound();
 }
-
+ 
 function resolveRound() {
   const q = quizQuestions[quizIndex];
   const myCorrect  = qbMyAnswer  === q.ans;
   const oppCorrect = qbOppAnswer === q.ans;
   const myPts  = myCorrect  ? calcPoints(quizTimeLeft, true) : 0;
-
+ 
   // For opponent pts, use their reported timeLeft
   const oppPts = oppCorrect ? calcPoints(qbOppAnswerTime || 0, true) : 0;
-
+ 
   qbMyScore  += myPts;
   qbOppScore += oppPts;
-
+ 
   // Show correct/wrong on buttons
   const btns = document.querySelectorAll('.quiz-opt');
   btns.forEach((b, i) => {
     if (i === q.ans) b.classList.add('correct');
     else if (i === qbMyAnswer && !myCorrect) b.classList.add('wrong');
   });
-
+ 
   // Build flash message
   let flash = '';
   if (myCorrect)  { flash += `✅ You: +${myPts} pts`; playSound('correct'); }
@@ -2793,17 +3203,17 @@ function resolveRound() {
   flash += '   |   ';
   if (oppCorrect) flash += `✅ ${qbOppName}: +${oppPts} pts`;
   else            flash += `❌ ${qbOppName}: Wrong`;
-
+ 
   // Speed win indicator
   if (myCorrect && oppCorrect) {
     if (quizTimeLeft > (qbOppAnswerTime || 0)) flash += ' ⚡ You were faster!';
     else if (quizTimeLeft < (qbOppAnswerTime || 0)) flash += ` ⚡ ${qbOppName} was faster!`;
     else flash += ' 🤝 Same speed!';
   }
-
+ 
   document.getElementById('qb-answer-flash').innerHTML = flash;
   updateBattleScores();
-
+ 
   // Show next button (only host controls pacing)
   if (quizMode === 'host') {
     document.getElementById('btn-next').classList.add('show');
@@ -2816,7 +3226,7 @@ function resolveRound() {
     document.getElementById('qb-answer-flash').innerHTML += '<br><span style="color:var(--text-dim);font-size:12px;margin-top:6px;display:block;">⏳ Waiting for host to continue...</span>';
   }
 }
-
+ 
 function qbAdvanceQuestion() {
   quizIndex++;
   if (quizIndex >= QUIZ_TOTAL) {
@@ -2825,12 +3235,12 @@ function qbAdvanceQuestion() {
     renderBattleQuestion();
   }
 }
-
+ 
 function updateBattleScores() {
   document.getElementById('qb-my-score').textContent = qbMyScore;
   document.getElementById('qb-opp-score').textContent = qbOppScore;
 }
-
+ 
 function showBattleResult() {
   clearInterval(quizTimerInterval);
   document.getElementById('quiz-vs-banner').style.display = 'none';
@@ -2839,29 +3249,29 @@ function showBattleResult() {
   document.getElementById('quiz-options').style.display = 'none';
   document.getElementById('qb-answer-flash').style.display = 'none';
   document.getElementById('btn-next').classList.remove('show');
-
+ 
   const myName = playerName || 'You';
   document.getElementById('qb-final-my-name').textContent = myName;
   document.getElementById('qb-final-opp-name').textContent = qbOppName;
   document.getElementById('qb-final-my-score').textContent = qbMyScore;
   document.getElementById('qb-final-opp-score').textContent = qbOppScore;
-
+ 
   let emoji, winText;
   if (qbMyScore > qbOppScore)       { emoji='🏆'; winText=`${myName} Wins!`; playSound('win'); }
   else if (qbMyScore < qbOppScore)  { emoji='💀'; winText=`${qbOppName} Wins!`; playSound('lose'); }
   else                               { emoji='🤝'; winText="It's a Draw!"; playSound('click'); }
-
+ 
   document.getElementById('qb-winner-emoji').textContent = emoji;
   document.getElementById('qb-winner-text').innerHTML = `<span style="background:linear-gradient(135deg,var(--neon-cyan),var(--neon-pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">${winText}</span>`;
   document.getElementById('qb-final-result').style.display = 'block';
-
+ 
   saveScore('Quiz Battle', qbMyScore);
 }
-
+ 
 function quizBattleRestart() {
   playSound('click');
   if (quizMode === 'host') {
-    quizQuestions = shuffleArray(ALL_QUIZ_QUESTIONS).slice(0, QUIZ_TOTAL);
+    quizQuestions = getNextCricketQuestions(QUIZ_TOTAL, quizDifficulty);
     if (quizConn) quizConn.send({ type: 'QB_RESTART' });
     startBattleGame('host');
   } else {
@@ -2870,7 +3280,7 @@ function quizBattleRestart() {
     document.getElementById('qb-answer-flash').style.display = 'block';
   }
 }
-
+ 
 function quizQuit() {
   playSound('click');
   if (quizConn) { try { quizConn.send({ type: 'QB_QUIT' }); quizConn.close(); } catch(e){} }
@@ -2878,7 +3288,7 @@ function quizQuit() {
   quizConn = null; quizPeer = null;
   goToDashboard();
 }
-
+ 
 function quizCopyCode() {
   navigator.clipboard.writeText(quizRoomCode).catch(() => {});
   playSound('click');
@@ -2886,14 +3296,14 @@ function quizCopyCode() {
   btn.textContent = '✅ Copied!';
   setTimeout(() => btn.textContent = '📋 Copy Code', 2000);
 }
-
+ 
 function setQuizConnStatus(msg, color) {
   const el = document.getElementById('quiz-conn-status');
   el.style.display = 'block';
   el.style.color = color;
   el.textContent = msg;
 }
-
+ 
 // ---- SHARED TIMER ----
 function startQuizTimer(onExpire) {
   clearInterval(quizTimerInterval);
@@ -2908,7 +3318,7 @@ function startQuizTimer(onExpire) {
     }
   }, 100);
 }
-
+ 
 function updateTimerUI() {
   const pct = (quizTimeLeft / QUIZ_TIME) * 100;
   const bar = document.getElementById('quiz-timer-bar');
@@ -2918,7 +3328,7 @@ function updateTimerUI() {
   else bar.style.background = 'linear-gradient(90deg,var(--neon-cyan),var(--neon-green))';
   document.getElementById('quiz-timer-secs').textContent = Math.ceil(quizTimeLeft) + 's';
 }
-
+ 
 // ============================================================
 // WHACK-A-MOLE
 // ============================================================
@@ -2928,22 +3338,22 @@ const WAM_DIFFICULTIES = {
   hard:   { moleTime: 700,  interval: 650,  duration: 30, bombChance: 0.2 },
   insane: { moleTime: 420,  interval: 380,  duration: 30, bombChance: 0.3 },
 };
-
+ 
 const WAM_MOLES = ['🐹','🐭','🐱','🦔','🐰'];
 const WAM_HOLES = 9;
-
+ 
 let wamScore = 0, wamMisses = 0, wamCombo = 0, wamBest = 0;
 let wamRunning = false, wamDiff = 'easy';
 let wamMoleTimer = null, wamCountdown = null, wamTimeLeft = 30;
 let wamActiveHoles = new Array(WAM_HOLES).fill(null); // null | 'mole' | 'bomb'
 let wamHoleTimers = new Array(WAM_HOLES).fill(null);
-
+ 
 function initWAM() {
   wamBest = parseInt(localStorage.getItem('mgz_wam_best') || '0');
   wamReset();
   renderWAMGrid();
 }
-
+ 
 function renderWAMGrid() {
   const grid = document.getElementById('wam-grid');
   grid.innerHTML = '';
@@ -2956,7 +3366,7 @@ function renderWAMGrid() {
     grid.appendChild(hole);
   }
 }
-
+ 
 function wamSetDiff(diff, btn) {
   if (wamRunning) return;
   wamDiff = diff;
@@ -2964,7 +3374,7 @@ function wamSetDiff(diff, btn) {
   btn.classList.add('active');
   playSound('click');
 }
-
+ 
 function wamReset() {
   wamScore = 0; wamMisses = 0; wamCombo = 0;
   wamRunning = false;
@@ -2985,7 +3395,7 @@ function wamReset() {
     if (hole) { hole.className = 'wam-hole'; }
   }
 }
-
+ 
 function wamStart() {
   if (wamRunning) return;
   playSound('click');
@@ -2996,13 +3406,13 @@ function wamStart() {
   document.getElementById('wam-start-btn').disabled = true;
   document.getElementById('wam-status').textContent = `Go! Whack those moles! 🔨`;
   updateWAMStats();
-
+ 
   // Mole spawner
   wamMoleTimer = setInterval(() => {
     if (!wamRunning) return;
     wamSpawnMole(cfg);
   }, cfg.interval);
-
+ 
   // Countdown
   const total = cfg.duration;
   wamCountdown = setInterval(() => {
@@ -3015,7 +3425,7 @@ function wamStart() {
     if (wamTimeLeft <= 0) wamEnd();
   }, 1000);
 }
-
+ 
 function wamSpawnMole(cfg) {
   // Pick random empty hole
   const empty = wamActiveHoles.map((v, i) => v === null ? i : -1).filter(i => i !== -1);
@@ -3023,13 +3433,13 @@ function wamSpawnMole(cfg) {
   const idx = empty[Math.floor(Math.random() * empty.length)];
   const isBomb = Math.random() < cfg.bombChance;
   const emoji = isBomb ? '💣' : WAM_MOLES[Math.floor(Math.random() * WAM_MOLES.length)];
-
+ 
   wamActiveHoles[idx] = isBomb ? 'bomb' : 'mole';
   const hole = document.getElementById(`wam-hole-${idx}`);
   const mole = document.getElementById(`wam-mole-${idx}`);
   hole.className = `wam-hole up${isBomb ? ' bomb' : ''}`;
   mole.textContent = emoji;
-
+ 
   // Auto-hide after moleTime
   wamHoleTimers[idx] = setTimeout(() => {
     if (wamActiveHoles[idx] && wamRunning) {
@@ -3044,14 +3454,14 @@ function wamSpawnMole(cfg) {
     }
   }, cfg.moleTime);
 }
-
+ 
 function wamWhack(idx) {
   if (!wamRunning || !wamActiveHoles[idx]) return;
   clearTimeout(wamHoleTimers[idx]);
-
+ 
   const hole = document.getElementById(`wam-hole-${idx}`);
   const type = wamActiveHoles[idx];
-
+ 
   if (type === 'bomb') {
     // Hit bomb — lose points & combo
     wamScore = Math.max(0, wamScore - 5);
@@ -3070,18 +3480,18 @@ function wamWhack(idx) {
     document.getElementById('wam-status').textContent = msg;
     showHitFX(hole, wamCombo >= 3 ? '⚡' : '💥');
   }
-
+ 
   wamActiveHoles[idx] = null;
   updateWAMStats();
   setTimeout(() => wamHideHole(idx), 200);
 }
-
+ 
 function wamHideHole(idx) {
   wamActiveHoles[idx] = null;
   const hole = document.getElementById(`wam-hole-${idx}`);
   if (hole) hole.className = 'wam-hole';
 }
-
+ 
 function showHitFX(hole, emoji) {
   const fx = document.createElement('div');
   fx.className = 'wam-hit-fx';
@@ -3089,7 +3499,7 @@ function showHitFX(hole, emoji) {
   hole.appendChild(fx);
   setTimeout(() => fx.remove(), 400);
 }
-
+ 
 function updateWAMStats() {
   document.getElementById('wam-score').textContent = wamScore;
   document.getElementById('wam-misses').textContent = wamMisses;
@@ -3100,7 +3510,7 @@ function updateWAMStats() {
   }
   document.getElementById('wam-best').textContent = wamBest;
 }
-
+ 
 function wamEnd() {
   wamRunning = false;
   clearInterval(wamMoleTimer);
@@ -3119,12 +3529,12 @@ function wamEnd() {
     playSound('lose');
   }
 }
-
+ 
 // ============================================================
 const rpsEmojis = { rock: '✊', paper: '✋', scissors: '✌️' };
 const rpsChoices = ['rock', 'paper', 'scissors'];
 let rpsPS = 0, rpsCS = 0, rpsDS = 0;
-
+ 
 function initRPS() {
   rpsPS = 0; rpsCS = 0; rpsDS = 0;
   document.getElementById('rps-p-hand').textContent = '❓';
@@ -3133,20 +3543,20 @@ function initRPS() {
   document.getElementById('rps-result').className = 'rps-result-text';
   updateRPSScores();
 }
-
+ 
 function rpsPlay(choice) {
   const cpu = rpsChoices[Math.floor(Math.random() * 3)];
   const ph = document.getElementById('rps-p-hand');
   const ch = document.getElementById('rps-c-hand');
   const res = document.getElementById('rps-result');
-
+ 
   ph.textContent = rpsEmojis[choice];
   ch.textContent = rpsEmojis[cpu];
-
+ 
   ph.classList.add('rps-bounce');
   ch.classList.add('rps-bounce');
   setTimeout(() => { ph.classList.remove('rps-bounce'); ch.classList.remove('rps-bounce'); }, 400);
-
+ 
   let result, cls;
   if (choice === cpu) {
     result = "🤝 It's a Draw!"; cls = 'draw'; rpsDS++; playSound('click');
@@ -3159,13 +3569,13 @@ function rpsPlay(choice) {
   res.className = `rps-result-text ${cls}`;
   updateRPSScores();
 }
-
+ 
 function updateRPSScores() {
   document.getElementById('rps-p-score').textContent = rpsPS;
   document.getElementById('rps-c-score').textContent = rpsCS;
   document.getElementById('rps-d-score').textContent = rpsDS;
 }
-
+ 
 function rpsReset() {
   playSound('click');
   initRPS();
@@ -3173,3 +3583,5 @@ function rpsReset() {
 </script>
 </body>
 </html>
+ 
+
